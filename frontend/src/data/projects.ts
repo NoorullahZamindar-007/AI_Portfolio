@@ -137,6 +137,18 @@ export const projectsData: Project[] = [
     screenshots: []
   },
   {
+    id: "11",
+    category: "Language Model",
+    title: "Noor Mini v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-mini.svg",
+    description: "A ~25-million-parameter causal language model (8 layers, d_model 384) built from scratch on 300,000 TinyStories, 1 epoch — the second project in his 90-day model program, trained and evaluated locally on his RTX 4060 (3,967 steps) and exported, with final validation loss 1.9098 and test loss 1.8754. Not yet published on Hugging Face.",
+    technologies: ["Python", "PyTorch", "TinyStories", "Causal LM", "From Scratch"],
+    links: [
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
+  },
+  {
     id: "10",
     category: "Language Model",
     title: "Noor Wiki v1.0",
