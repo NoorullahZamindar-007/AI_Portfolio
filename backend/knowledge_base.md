@@ -85,13 +85,17 @@ This is the official grounding database for Noorullah Zamindar. It contains veri
 * **Description**: First project in his 90-day AI model development program (24 November 2026 – 22 February 2027), building an independent model portfolio under Noor / Zamindar / ARK AI branding, from small from-scratch models up to 1–6B fine-tuned and aligned models. Noor Nano v1.0 is a ~10-million-parameter causal language model built from scratch on TinyStories (10,492,416 parameters). It was trained and evaluated locally on his own hardware (RTX 4060) and published on Hugging Face: https://huggingface.co/Noor-Khan/noor-nano-v1.0 — final validation loss 2.3894 (perplexity 10.91), test loss 2.3431 (perplexity 10.41).
 * **Tech Stack**: Python, PyTorch, TinyStories, causal language modelling
 
-### 10. Noor Mini v1.0 — from-scratch language model (trained, not yet published)
-* **Description**: Second project in his 90-day AI model development program (24 November 2026 – 22 February 2027). Noor Mini v1.0 is a ~25-million-parameter causal language model (8 layers, d_model 384) built from scratch on 300,000 TinyStories, 1 epoch. It was trained and evaluated locally on his own hardware (RTX 4060) — 3,967 steps, validation loss 1.9098 (perplexity 6.75), test loss 1.8754 (perplexity 6.52) — and exported. It is NOT published on Hugging Face yet.
+### 10. Noor Mini v1.0 — from-scratch language model (published)
+* **Description**: Second project in his 90-day AI model development program (24 November 2026 – 22 February 2027). Noor Mini v1.0 is a ~25-million-parameter causal language model (8 layers, d_model 384) built from scratch on 300,000 TinyStories, 1 epoch. It was trained and evaluated locally on his own hardware (RTX 4060) — 3,967 steps, validation loss 1.9098 (perplexity 6.75), test loss 1.8754 (perplexity 6.52) — and published on Hugging Face on 25 November 2026: https://huggingface.co/Noor-Khan/noor-mini-v1.0
 * **Tech Stack**: Python, PyTorch, TinyStories, causal language modelling
 
 ### 11. Noor Wiki v1.0 — from-scratch language model (published)
 * **Description**: Third project in his 90-day AI model development program (24 November 2026 – 22 February 2027). Noor Wiki v1.0 is a ~25-million-parameter decoder-only Transformer built from scratch on WikiText-2 (25,178,880 parameters) — the program's first model trained on a dataset other than TinyStories. It was trained and evaluated locally on his own hardware (RTX 5060) — 165 steps in about 2 minutes, validation loss 6.1644 (perplexity 475.52), test loss 6.1804 (perplexity 483.16) — and published on Hugging Face on 27 November 2026: https://huggingface.co/Noor-Khan/noor-wiki-v1.0
 * **Tech Stack**: Python, PyTorch, WikiText-2, Transformer, decoder-only language modelling
+
+### 12. Noor Vision v1.0 — from-scratch vision model (published)
+* **Description**: Fourth project in his 90-day AI model development program (24 November 2026 – 22 February 2027) and the program's first vision model. Noor Vision v1.0 is a ~4.8-million-parameter Vision Transformer built from scratch on CIFAR-10 (4,771,082 parameters) — 6 layers, d_model 256, 8 heads, patch 4x4. It was trained and evaluated locally on his own hardware over 50 epochs (AdamW, learning rate 3e-3, cosine schedule, batch 256) — best validation accuracy 0.7534 (75.34%) on CIFAR-10 (45,000 train / 5,000 validation / 10,000 test images, 32x32, 10 classes) — and published on Hugging Face on 29 November 2026: https://huggingface.co/Noor-Khan/noor-vision-v1.0
+* **Tech Stack**: Python, PyTorch, CIFAR-10, Vision Transformer, image classification
 
 ---
 
@@ -173,7 +177,7 @@ This is the official grounding database for Noorullah Zamindar. It contains veri
 Noorullah is an AI Engineer and Data Scientist focused on practical AI systems, machine learning models, automation workflows, dashboards, NLP tools, and Python-based applications. His experience includes AI/ML training, teaching, system management, data analytics, freelance client work, and intelligent automation.
 
 ### Q2: What kind of AI projects does Noorullah build?
-He builds AI automation tools, predictive models, chatbot systems, OCR/document extraction systems, dashboards, AI agents, web-based AI applications, data-driven business tools, image classifiers such as the traffic-sign CNN (see Projects, item 8), and from-scratch language models such as Noor Nano v1.0 (see Projects, item 9), Noor Mini v1.0 (see Projects, item 10) and Noor Wiki v1.0 (see Projects, item 11).
+He builds AI automation tools, predictive models, chatbot systems, OCR/document extraction systems, dashboards, AI agents, web-based AI applications, data-driven business tools, image classifiers such as the traffic-sign CNN (see Projects, item 8), and from-scratch models such as Noor Nano v1.0 (see Projects, item 9), Noor Mini v1.0 (see Projects, item 10), Noor Wiki v1.0 (see Projects, item 11) and Noor Vision v1.0 (see Projects, item 12).
 
 ### Q3: What tools does Noorullah use most often?
 His core tools include Python, Pandas, NumPy, Scikit-learn, TensorFlow, Keras, PyTorch, YOLO, Flask, Django, SQL databases, Power BI, Tableau, GitHub, Google Colab, Zapier, Make, and n8n.

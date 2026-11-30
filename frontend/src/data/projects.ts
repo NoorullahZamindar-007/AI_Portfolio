@@ -141,9 +141,10 @@ export const projectsData: Project[] = [
     category: "Language Model",
     title: "Noor Mini v1.0",
     thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-mini.svg",
-    description: "A ~25-million-parameter causal language model (8 layers, d_model 384) built from scratch on 300,000 TinyStories, 1 epoch — the second project in his 90-day model program, trained and evaluated locally on his RTX 4060 (3,967 steps) and exported, with final validation loss 1.9098 and test loss 1.8754. Not yet published on Hugging Face.",
-    technologies: ["Python", "PyTorch", "TinyStories", "Causal LM", "From Scratch"],
+    description: "A ~25-million-parameter causal language model (8 layers, d_model 384) built from scratch on 300,000 TinyStories, 1 epoch — the second project in his 90-day model program, trained and evaluated locally on his RTX 4060 (3,967 steps) and published on Hugging Face on 25 November 2026, with final validation loss 1.9098 and test loss 1.8754.",
+    technologies: ["Python", "PyTorch", "TinyStories", "Causal LM", "From Scratch", "Hugging Face"],
     links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-mini-v1.0" },
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []
@@ -157,6 +158,19 @@ export const projectsData: Project[] = [
     technologies: ["Python", "PyTorch", "WikiText-2", "Transformer", "Decoder-Only", "Hugging Face"],
     links: [
       { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-wiki-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
+  },
+  {
+    id: "12",
+    category: "Computer Vision",
+    title: "Noor Vision v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-vision.svg",
+    description: "A ~4.8-million-parameter Vision Transformer built from scratch on CIFAR-10 (4,771,082 parameters) — the fourth project in his 90-day model program and the first vision model, trained and evaluated locally on his own hardware over 50 epochs and published on Hugging Face on 29 November 2026, with best validation accuracy 0.7534.",
+    technologies: ["Python", "PyTorch", "CIFAR-10", "Vision Transformer", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-vision-v1.0" },
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []

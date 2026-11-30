@@ -277,6 +277,20 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
+  // Questions about Noor Vision v1.0, the fourth model in the program:
+  // a Vision Transformer built from scratch on CIFAR-10 and published
+  // on Hugging Face. Checked before the "about" branch for the same
+  // reason as Noor Nano ("tell me about Noor Vision" contains
+  // "about"). No "language model" keyword, for the same reason as the
+  // backend. This branch sits after the skills branch, so a "computer
+  // vision" question still routes to skills first.
+  if (matchesAny(q, ['noor vision', 'vision', 'cifar', 'vit', 'vision transformer'])) {
+    return {
+      intent: 'general',
+      ai_text: "Noor Vision v1.0 is the fourth project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~4.8-million-parameter Vision Transformer built from scratch on CIFAR-10 (4,771,082 parameters) — the program's first vision model. It was trained and evaluated locally on his own hardware — 6 layers, d_model 256, 8 heads, patch 4x4, 50 epochs, best validation accuracy 0.7534 (75.34%) — and published on Hugging Face on 29 November 2026: https://huggingface.co/Noor-Khan/noor-vision-v1.0"
+    };
+  }
+
   // Questions about Noor Wiki v1.0, the third model in the program:
   // a decoder-only Transformer built from scratch on WikiText-2 and
   // published on Hugging Face. Checked before the "about" branch for
@@ -292,14 +306,13 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   }
 
   // Questions about Noor Mini v1.0, the second model in the program:
-  // trained and evaluated locally, but NOT published on Hugging Face
-  // yet — say so plainly, like the backend router. Checked before the
-  // "about" branch for the same reason as Noor Nano ("tell me about
-  // Noor Mini" contains "about").
+  // trained and evaluated locally and published on Hugging Face on
+  // 25 November 2026. Checked before the "about" branch for the same
+  // reason as Noor Nano ("tell me about Noor Mini" contains "about").
   if (matchesAny(q, ['noor mini', 'mini'])) {
     return {
       intent: 'general',
-      ai_text: "Noor Mini v1.0 is the second project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~25-million-parameter causal language model (8 layers, d_model 384) built from scratch on 300,000 TinyStories, 1 epoch. It was trained and evaluated locally on his own hardware (RTX 4060) — 3,967 steps, validation loss 1.9098 (perplexity 6.75), test loss 1.8754 (perplexity 6.52) — and exported. It is not published on Hugging Face yet."
+      ai_text: "Noor Mini v1.0 is the second project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~25-million-parameter causal language model (8 layers, d_model 384) built from scratch on 300,000 TinyStories, 1 epoch. It was trained and evaluated locally on his own hardware (RTX 4060) — 3,967 steps, validation loss 1.9098 (perplexity 6.75), test loss 1.8754 (perplexity 6.52) — and published on Hugging Face on 25 November 2026: https://huggingface.co/Noor-Khan/noor-mini-v1.0"
     };
   }
 
