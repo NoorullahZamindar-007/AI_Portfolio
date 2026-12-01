@@ -167,7 +167,7 @@ export const projectsData: Project[] = [
     category: "Computer Vision",
     title: "Noor Vision v1.0",
     thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-vision.svg",
-    description: "A ~4.8-million-parameter Vision Transformer built from scratch on CIFAR-10 (4,771,082 parameters) — the fourth project in his 90-day model program and the first vision model, trained and evaluated locally on his own hardware over 50 epochs and published on Hugging Face on 29 November 2026, with best validation accuracy 0.7534.",
+    description: "A ~4.8-million-parameter Vision Transformer built from scratch on CIFAR-10 (4,771,082 parameters) — the fourth project in his 90-day model program and the first vision model, trained and evaluated locally on his own hardware over 50 epochs and published on Hugging Face on 29 November 2026, with best validation accuracy 0.7534 and test accuracy 0.7542.",
     technologies: ["Python", "PyTorch", "CIFAR-10", "Vision Transformer", "From Scratch", "Hugging Face"],
     links: [
       { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-vision-v1.0" },

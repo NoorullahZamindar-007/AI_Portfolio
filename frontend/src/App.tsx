@@ -287,7 +287,7 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   if (matchesAny(q, ['noor vision', 'vision', 'cifar', 'vit', 'vision transformer'])) {
     return {
       intent: 'general',
-      ai_text: "Noor Vision v1.0 is the fourth project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~4.8-million-parameter Vision Transformer built from scratch on CIFAR-10 (4,771,082 parameters) — the program's first vision model. It was trained and evaluated locally on his own hardware — 6 layers, d_model 256, 8 heads, patch 4x4, 50 epochs, best validation accuracy 0.7534 (75.34%) — and published on Hugging Face on 29 November 2026: https://huggingface.co/Noor-Khan/noor-vision-v1.0"
+      ai_text: "Noor Vision v1.0 is the fourth project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~4.8-million-parameter Vision Transformer built from scratch on CIFAR-10 (4,771,082 parameters) — the program's first vision model. It was trained and evaluated locally on his own hardware — 6 layers, d_model 256, 8 heads, patch 4x4, 50 epochs, best validation accuracy 0.7534 (75.34%) and test accuracy 0.7542 (75.42%) — and published on Hugging Face on 29 November 2026: https://huggingface.co/Noor-Khan/noor-vision-v1.0"
     };
   }
 
