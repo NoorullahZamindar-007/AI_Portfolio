@@ -142,6 +142,11 @@ def test_noor_vision_questions_route_to_general_not_me():
     assert "Noor Vision" in reply.ai_text
     assert "CIFAR-10" in reply.ai_text
     assert "noor-vision-v1.0" in reply.ai_text
+    # Test accuracy was added to the knowledge base, carousel and
+    # frontend fallback on 2 December but missed here; the offline
+    # reply must state both measured accuracies.
+    assert "0.7534" in reply.ai_text
+    assert "0.7542" in reply.ai_text
     assert _intent("Tell me about Noor Vision") == "general"
     assert _intent("What is computer vision?") == "skills"
 
