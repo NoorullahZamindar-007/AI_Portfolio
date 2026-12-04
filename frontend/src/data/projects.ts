@@ -137,7 +137,7 @@ export const projectsData: Project[] = [
     screenshots: []
   },
   {
-    id: "11",
+    id: "10",
     category: "Language Model",
     title: "Noor Mini v1.0",
     thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-mini.svg",
@@ -150,7 +150,7 @@ export const projectsData: Project[] = [
     screenshots: []
   },
   {
-    id: "10",
+    id: "11",
     category: "Language Model",
     title: "Noor Wiki v1.0",
     thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-wiki.svg",
