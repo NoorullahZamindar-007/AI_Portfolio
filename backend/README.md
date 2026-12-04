@@ -14,6 +14,19 @@ uvicorn main:app --reload
 The server listens on port 8000 by default
 (`uvicorn main:app --reload --port 8000` to be explicit).
 
+## Tests
+
+```bash
+python -m pytest test_main.py
+```
+
+The suite covers the offline keyword router in `main.py`: routing for
+projects, skills, experience, ARK AI, the Noor models and greetings,
+the history validator, rate limiting, and the LLM fallback paths. The
+tests need no API key and no network access — they run against the
+local router and a mocked Groq client. `requirements.txt` already
+includes `pytest`, so no extra install is needed.
+
 ## Configuration
 
 | Variable | Required | Description |
