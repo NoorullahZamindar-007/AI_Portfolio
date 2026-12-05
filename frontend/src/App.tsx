@@ -283,8 +283,11 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // reason as Noor Nano ("tell me about Noor Vision" contains
   // "about"). No "language model" keyword, for the same reason as the
   // backend. This branch sits after the skills branch, so a "computer
-  // vision" question still routes to skills first.
-  if (matchesAny(q, ['noor vision', 'vision', 'cifar', 'vit', 'vision transformer'])) {
+  // vision" question still routes to skills first. No bare "vision":
+  // "What is your vision for AI?" is a general question about his
+  // outlook, not about the model — only the model name, "vision
+  // model" as a phrase, and the technical terms route here.
+  if (matchesAny(q, ['noor vision', 'vision model', 'cifar', 'vit', 'vision transformer'])) {
     return {
       intent: 'general',
       ai_text: "Noor Vision v1.0 is the fourth project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~4.8-million-parameter Vision Transformer built from scratch on CIFAR-10 (4,771,082 parameters) — the program's first vision model. It was trained and evaluated locally on his own hardware — 6 layers, d_model 256, 8 heads, patch 4x4, 50 epochs, best validation accuracy 0.7534 (75.34%) and test accuracy 0.7542 (75.42%) — and published on Hugging Face on 29 November 2026: https://huggingface.co/Noor-Khan/noor-vision-v1.0"
@@ -297,8 +300,9 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // the same reason as Noor Nano ("tell me about Noor Wiki" contains
   // "about"). No "language model" keyword, for the same reason as the
   // backend: "What is a language model?" is a general question, not
-  // one about his model.
-  if (matchesAny(q, ['noor wiki', 'wiki', 'wikitext'])) {
+  // one about his model. No bare "wiki": "What is a wiki?" is a
+  // general question, not a question about the model.
+  if (matchesAny(q, ['noor wiki', 'wikitext'])) {
     return {
       intent: 'general',
       ai_text: "Noor Wiki v1.0 is the third project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~25-million-parameter decoder-only Transformer built from scratch on WikiText-2 (25,178,880 parameters), the program's first model trained on a dataset other than TinyStories. It was trained and evaluated locally on his own hardware (RTX 5060) — 165 steps in about 2 minutes, validation loss 6.1644 (perplexity 475.52), test loss 6.1804 (perplexity 483.16) — and published on Hugging Face: https://huggingface.co/Noor-Khan/noor-wiki-v1.0"
@@ -309,7 +313,10 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // trained and evaluated locally and published on Hugging Face on
   // 25 November 2026. Checked before the "about" branch for the same
   // reason as Noor Nano ("tell me about Noor Mini" contains "about").
-  if (matchesAny(q, ['noor mini', 'mini'])) {
+  // No bare "mini": it is an ordinary adjective ("a mini project"
+  // routes to projects via "project"), so only the model name routes
+  // here.
+  if (matchesAny(q, ['noor mini'])) {
     return {
       intent: 'general',
       ai_text: "Noor Mini v1.0 is the second project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~25-million-parameter causal language model (8 layers, d_model 384) built from scratch on 300,000 TinyStories, 1 epoch. It was trained and evaluated locally on his own hardware (RTX 4060) — 3,967 steps, validation loss 1.9098 (perplexity 6.75), test loss 1.8754 (perplexity 6.52) — and published on Hugging Face on 25 November 2026: https://huggingface.co/Noor-Khan/noor-mini-v1.0"

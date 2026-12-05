@@ -131,6 +131,29 @@ def test_noor_mini_questions_route_to_general_not_me():
     assert _intent("Tell me about Noor Mini") == "general"
 
 
+def test_bare_model_words_do_not_route_to_noor_models():
+    # Bare "vision", "wiki" and "mini" are ordinary words: "What is
+    # your vision for AI?" and "What is a wiki?" are general questions,
+    # not questions about Noor Vision / Noor Wiki / Noor Mini, but the
+    # bare keywords used to answer them with the model facts.
+    assert _intent("What is your vision for AI?") == "general"
+    assert get_local_response("What is your vision for AI?").ai_text.startswith(
+        "I can help you explore"
+    )
+    assert _intent("What is your vision?") == "general"
+    assert _intent("What is a wiki?") == "general"
+    assert get_local_response("What is a wiki?").ai_text.startswith(
+        "I can help you explore"
+    )
+    # A "mini project" is a project question, not a Noor Mini question.
+    assert _intent("Tell me about a mini project") == "projects"
+    # The named models must still answer.
+    assert "Noor Vision" in get_local_response("What is Noor Vision?").ai_text
+    assert "Noor Wiki" in get_local_response("What is Noor Wiki?").ai_text
+    assert "Noor Mini" in get_local_response("What is Noor Mini?").ai_text
+    assert "Noor Vision" in get_local_response("Tell me about the vision model").ai_text
+
+
 def test_noor_vision_questions_route_to_general_not_me():
     # "tell me about Noor Vision" contains "about", so without a
     # dedicated branch it hit the "me" card instead of answering about
