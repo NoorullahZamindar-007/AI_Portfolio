@@ -269,8 +269,10 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // (or the About Me card, since "tell me about ARK AI" contains
   // "about"). Answer them directly with the company facts, like the
   // backend router — and check this before the "about" branch below
-  // so that phrasing cannot steal the question.
-  if (matchesAny(q, ['ark ai', 'ark', 'founder', 'startup', 'your company'])) {
+  // so that phrasing cannot steal the question. No bare "ark": it is
+  // an ordinary word ("What is Noah's Ark?" is a general question),
+  // so only the "ark ai" phrase routes here, like the backend.
+  if (matchesAny(q, ['ark ai', 'founder', 'startup', 'your company'])) {
     return {
       intent: 'general',
       ai_text: "ARK AI is Noorullah's AI-first technology company, founded in February 2023 and publicly launched in November 2026. Based in Los Angeles with a second branch in Kabul, it builds practical AI products such as document Q&A (Knowledge AI), dashboards, and automation workflows."
@@ -330,8 +332,10 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // branch below so that phrasing cannot steal the question. No
   // "language model" keyword, for the same reason as the backend:
   // "What is a language model?" is a general question, not one about
-  // his model.
-  if (matchesAny(q, ['noor nano', 'nano', 'tiny stories', 'own model', 'your model', 'model program'])) {
+  // his model. No bare "nano" either: "What does nano mean?" is a
+  // general question, not one about Noor Nano — only the model name
+  // routes here, like the backend.
+  if (matchesAny(q, ['noor nano', 'tiny stories', 'own model', 'your model', 'model program'])) {
     return {
       intent: 'general',
       ai_text: "Noor Nano v1.0 is the first project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~10-million-parameter causal language model built from scratch on TinyStories (10,492,416 parameters). It was trained and evaluated locally on his own hardware (RTX 4060) and published on Hugging Face: https://huggingface.co/Noor-Khan/noor-nano-v1.0 — final validation loss 2.3894 (perplexity 10.91), test loss 2.3431 (perplexity 10.41)."

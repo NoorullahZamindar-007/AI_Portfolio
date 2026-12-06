@@ -154,6 +154,28 @@ def test_bare_model_words_do_not_route_to_noor_models():
     assert "Noor Vision" in get_local_response("Tell me about the vision model").ai_text
 
 
+def test_bare_nano_and_ark_do_not_route_to_noor_or_ark_ai():
+    # Same bug class as bare "vision"/"wiki"/"mini" above, missed in
+    # that fix: bare "nano" and "ark" are ordinary words, so "What does
+    # nano mean?" answered with the Noor Nano facts and "What is Noah's
+    # Ark?" answered with the ARK AI facts. Only the model/company
+    # names route to those replies now.
+    assert _intent("What does nano mean?") == "general"
+    assert get_local_response("What does nano mean?").ai_text.startswith(
+        "I can help you explore"
+    )
+    assert _intent("What is Noah's Ark?") == "general"
+    assert get_local_response("What is Noah's Ark?").ai_text.startswith(
+        "I can help you explore"
+    )
+    assert _intent("What is an ark?") == "general"
+    # The named model and company must still answer.
+    assert "Noor Nano" in get_local_response("What is Noor Nano?").ai_text
+    assert "Noor Nano" in get_local_response("Tell me about Noor Nano").ai_text
+    assert "ARK AI" in get_local_response("What is ARK AI?").ai_text
+    assert "ARK AI" in get_local_response("Tell me about ARK AI").ai_text
+
+
 def test_noor_vision_questions_route_to_general_not_me():
     # "tell me about Noor Vision" contains "about", so without a
     # dedicated branch it hit the "me" card instead of answering about

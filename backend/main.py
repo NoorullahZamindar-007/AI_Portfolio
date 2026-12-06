@@ -236,8 +236,11 @@ def get_local_response(query: str) -> ChatResponse:
     # (or the "me" card, since "tell me about ARK AI" contains
     # "about"). Answer them directly with the company facts, and check
     # this before the "about" branch below so that phrasing cannot
-    # steal the question.
-    if _matches_any(q, ["ark ai", "ark", "founder", "startup", "your company"]):
+    # steal the question. No bare "ark": it is an ordinary word
+    # ("What is Noah's Ark?" is a general question, not a question
+    # about the company), so only the "ark ai" phrase routes here —
+    # the same fix as bare "vision"/"wiki"/"mini" on 5 December.
+    if _matches_any(q, ["ark ai", "founder", "startup", "your company"]):
         return ChatResponse(intent="general", ai_text="ARK AI is Noorullah's AI-first technology company, founded in February 2023 and publicly launched in November 2026. Based in Los Angeles with a second branch in Kabul, it builds practical AI products such as document Q&A (Knowledge AI), dashboards, and automation workflows.")
 
     # Questions about Noor Vision v1.0, the fourth model in the program:
@@ -284,8 +287,12 @@ def get_local_response(query: str) -> ChatResponse:
     # the program facts, and check this before the "about" branch
     # below so that phrasing cannot steal the question. Deliberately
     # no "language model" keyword: "What is a language model?" is a
-    # general question, not a question about his model.
-    if _matches_any(q, ["noor nano", "nano", "tiny stories", "own model", "your model", "model program"]):
+    # general question, not a question about his model. No bare "nano"
+    # either: "What does nano mean?" is a general question, not a
+    # question about Noor Nano — the same fix as bare
+    # "vision"/"wiki"/"mini" on 5 December — so only the model name
+    # routes here.
+    if _matches_any(q, ["noor nano", "tiny stories", "own model", "your model", "model program"]):
         return ChatResponse(intent="general", ai_text="Noor Nano v1.0 is the first project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~10-million-parameter causal language model built from scratch on TinyStories (10,492,416 parameters). It was trained and evaluated locally on his own hardware (RTX 4060) and published on Hugging Face: https://huggingface.co/Noor-Khan/noor-nano-v1.0 — final validation loss 2.3894 (perplexity 10.91), test loss 2.3431 (perplexity 10.41).")
 
     # "What is your name?" used to fall through to the generic reply
