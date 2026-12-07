@@ -113,6 +113,18 @@ def test_bottom_does_not_route_to_projects():
     assert _intent("scroll to the bottom") == "general"
 
 
+def test_cv_questions_route_to_resume():
+    # "CV" is the word visitors actually use (the Portfolio site has a
+    # Download CV button), but only "resume" was a keyword: "Can I see
+    # your CV?" fell through to the generic reply. "OpenCV" must keep
+    # routing to skills — "cv" inside it is part of one token.
+    assert _intent("Can I see your CV?") == "resume"
+    assert _intent("Can I download your CV?") == "resume"
+    assert _intent("Send me your curriculum vitae") == "resume"
+    assert _intent("Download your resume") == "resume"
+    assert _intent("Have you used OpenCV?") == "skills"
+
+
 def test_how_does_it_work_routes_to_general_not_resume():
     # Bare "work" used to sit in the resume keyword list, so "How does
     # it work?" (work as a verb) routed to the resume timeline.

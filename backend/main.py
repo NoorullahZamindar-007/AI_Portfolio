@@ -240,7 +240,10 @@ def get_local_response(query: str) -> ChatResponse:
     # Bare "work" used to sit in this list, so "How does it work?" (work
     # as a verb) routed to the resume timeline instead of a general
     # answer. Keep only the employment phrases.
-    if _matches_any(q, ["experience", "resume", "work experience", "work history", "job", "trainer", "undp"]):
+    # "cv" and "curriculum vitae" were missing, so "Can I see your CV?"
+    # fell through to the generic reply even though the Portfolio site
+    # has a Download CV button and "Download your resume" routes here.
+    if _matches_any(q, ["experience", "resume", "cv", "curriculum vitae", "work experience", "work history", "job", "trainer", "undp"]):
         return ChatResponse(intent="resume", ai_text="I have displayed Noorullah's professional journey above, covering AI training, data science, system management, teaching, freelancing, and technical support.")
 
     # Questions about ARK AI used to fall through to the generic reply

@@ -266,7 +266,10 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // Bare "work" used to sit in this list, so "How does it work?" (work
   // as a verb) routed to the resume timeline instead of a general
   // answer. Keep only the employment phrases, like the backend.
-  if (matchesAny(q, ['experience', 'resume', 'work experience', 'work history', 'job', 'trainer', 'undp'])) {
+  // 'cv' / 'curriculum vitae' added for parity with the backend:
+  // "Can I see your CV?" fell through to the generic reply even
+  // though the Portfolio site has a Download CV button.
+  if (matchesAny(q, ['experience', 'resume', 'cv', 'curriculum vitae', 'work experience', 'work history', 'job', 'trainer', 'undp'])) {
     return {
       intent: 'resume',
       ai_text: "I have displayed Noorullah's professional timeline above, covering AI training, data science, system management, teaching, freelancing, and technical support roles."
