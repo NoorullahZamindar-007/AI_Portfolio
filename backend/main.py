@@ -187,14 +187,19 @@ def _matches_any(query: str, words) -> bool:
     keep multi-word phrases working ("email agent", "machine learning")
     while rejecting those partial-word hits; a trailing "s" is allowed
     so plurals ("projects", "skills") still match their singular keyword.
+    A hyphen is a word boundary to regex \\b, but not to this matcher:
+    "learn" inside "scikit-learn" is part of one token, so it must not
+    hit the education branch — otherwise "Do you know scikit-learn?"
+    answered with his degrees instead of the skills card. Boundaries
+    are therefore "not preceded/followed by a word character or hyphen".
     """
     patterns = []
     for word in words:
         escaped = re.escape(word)
         if " " in word:
-            patterns.append(r"\b" + escaped + r"\b")
+            patterns.append(r"(?<![\w-])" + escaped + r"(?![\w-])")
         else:
-            patterns.append(r"\b" + escaped + r"s?\b")
+            patterns.append(r"(?<![\w-])" + escaped + r"s?(?![\w-])")
     return any(re.search(pattern, query) for pattern in patterns)
 
 
@@ -222,8 +227,14 @@ def get_local_response(query: str) -> ChatResponse:
     # and "nlp" are core parts of his stack, but none was a skills
     # keyword: "What is deep learning?" fell through to the generic
     # reply, and "Tell me about data science" hit the "about" branch
-    # and showed the About Me card instead of the skills card.
-    if _matches_any(q, ["skill", "stack", "technology", "python", "machine learning", "deep learning", "data science", "computer vision", "neural", "nlp", "automation", "pytorch", "django", "yolo"]):
+    # and showed the About Me card instead of the skills card. The
+    # same gap covered the rest of the stack — "Do you know SQL?",
+    # "Do you know TensorFlow?", "Do you know Flask?", "What is RAG?",
+    # "Do you use n8n?" all fell through to the generic reply that
+    # never mentioned the tool asked about, and "experience with Power
+    # BI" hit the resume branch on the word "experience" instead.
+    # No bare "make": it is an ordinary word, unlike the tool names.
+    if _matches_any(q, ["skill", "stack", "technology", "python", "machine learning", "deep learning", "data science", "computer vision", "neural", "nlp", "automation", "pytorch", "django", "yolo", "sql", "tensorflow", "keras", "scikit-learn", "sklearn", "flask", "power bi", "tableau", "rag", "llm", "n8n", "zapier", "opencv", "pandas", "numpy"]):
         return ChatResponse(intent="skills", ai_text="Noorullah's core strengths include Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and tools like Zapier, Make, and n8n.")
 
     # Bare "work" used to sit in this list, so "How does it work?" (work

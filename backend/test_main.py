@@ -65,6 +65,48 @@ def test_ai_topic_questions_route_to_skills():
     assert _intent("What is NLP?") == "skills"
 
 
+def test_rest_of_stack_questions_route_to_skills():
+    # SQL, TensorFlow, Keras, scikit-learn, Flask, Power BI, Tableau,
+    # RAG, LLM, n8n, Zapier, OpenCV, pandas and numpy are all in the
+    # knowledge base, but none was a skills keyword: "Do you know
+    # SQL?" fell through to the generic reply that never mentioned the
+    # tool asked about, and "experience with Power BI" hit the resume
+    # branch on the word "experience" instead of skills.
+    for query in (
+        "Do you know SQL?",
+        "Do you know TensorFlow?",
+        "Have you used Keras?",
+        "Do you know scikit-learn?",
+        "Do you know Flask?",
+        "Tell me about your experience with Power BI",
+        "Have you used Tableau?",
+        "What is RAG?",
+        "What is an LLM?",
+        "Do you use n8n?",
+        "Do you use Zapier?",
+        "Have you used OpenCV?",
+        "Do you know pandas?",
+        "Do you know numpy?",
+    ):
+        assert _intent(query) == "skills", query
+    reply = get_local_response("Do you know SQL?")
+    assert "SQL" in reply.ai_text
+    assert "Flask" in reply.ai_text
+    assert "n8n" in reply.ai_text
+
+
+def test_hyphenated_tool_does_not_hit_education_branch():
+    # "learn" is an education keyword, and regex \\b treats a hyphen as
+    # a boundary, so "scikit-learn" used to match "learn" and answer
+    # with his degrees instead of the skills card. A hyphenated tool
+    # name is one token: "learn" must not match inside it — but a
+    # standalone "learn" still routes to the education answer.
+    assert _intent("Do you know scikit-learn?") == "skills"
+    reply = get_local_response("Where did you learn data science?")
+    assert reply.intent == "general"
+    assert "Rana University" in reply.ai_text
+
+
 def test_bottom_does_not_route_to_projects():
     # "bottom" contains "bot", so a substring match used to hit the
     # projects branch.

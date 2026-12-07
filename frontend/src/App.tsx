@@ -185,7 +185,11 @@ function intentTitle(intent: string): string {
 // so it hit projects. Word boundaries keep multi-word phrases working
 // ("email agent", "machine learning") while rejecting those partial-word
 // hits; a trailing "s" is allowed so plurals ("projects", "skills")
-// still match their singular keyword.
+// still match their singular keyword. A hyphen is a word boundary to
+// regex \b, but not to this matcher: "learn" inside "scikit-learn" is
+// part of one token, so it must not hit the education branch —
+// otherwise "Do you know scikit-learn?" answered with his degrees
+// instead of the skills card. Keep in parity with the backend.
 function escapeRegExp(word: string): string {
   return word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -194,8 +198,8 @@ function matchesAny(query: string, words: string[]): boolean {
   return words.some((word) => {
     const escaped = escapeRegExp(word);
     const pattern = word.includes(" ")
-      ? `\\b${escaped}\\b`
-      : `\\b${escaped}s?\\b`;
+      ? `(?<![\\w-])${escaped}(?![\\w-])`
+      : `(?<![\\w-])${escaped}s?(?![\\w-])`;
     return new RegExp(pattern).test(query);
   });
 }
@@ -246,9 +250,13 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // 'nlp' are core parts of his stack, but none was a skills keyword:
   // "What is deep learning?" fell through to the generic reply, and
   // "Tell me about data science" hit the 'about' branch and showed the
-  // About Me card instead of the skills card. Keep in parity with the
+  // About Me card instead of the skills card. The same gap covered the
+  // rest of the stack — "Do you know SQL?", "Do you know TensorFlow?",
+  // "What is RAG?", "Do you use n8n?" — and "experience with Power
+  // BI" hit the resume branch on the word "experience" instead.
+  // No bare 'make': it is an ordinary word. Keep in parity with the
   // backend router.
-  if (matchesAny(q, ['skill', 'stack', 'technology', 'python', 'machine learning', 'deep learning', 'data science', 'computer vision', 'neural', 'nlp', 'automation', 'pytorch', 'django', 'yolo'])) {
+  if (matchesAny(q, ['skill', 'stack', 'technology', 'python', 'machine learning', 'deep learning', 'data science', 'computer vision', 'neural', 'nlp', 'automation', 'pytorch', 'django', 'yolo', 'sql', 'tensorflow', 'keras', 'scikit-learn', 'sklearn', 'flask', 'power bi', 'tableau', 'rag', 'llm', 'n8n', 'zapier', 'opencv', 'pandas', 'numpy'])) {
     return {
       intent: 'skills',
       ai_text: "Noorullah's core strengths are Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and workflow tools like Zapier, Make, and n8n."
