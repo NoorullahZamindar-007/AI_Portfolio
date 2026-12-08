@@ -290,6 +290,22 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
+  // Questions about Noor Medium v1.0, the fifth model in the program:
+  // a ~50-million-parameter decoder-only Transformer built from
+  // scratch on TinyStories and published on Hugging Face on 7
+  // December 2026. Checked before the "about" branch for the same
+  // reason as Noor Nano ("tell me about Noor Medium" contains
+  // "about"). No "language model" keyword and no bare "medium":
+  // "What is a language model?" and "What is a medium?" are general
+  // questions, not questions about his model — only the model name
+  // routes here.
+  if (matchesAny(q, ['noor medium'])) {
+    return {
+      intent: 'general',
+      ai_text: "Noor Medium v1.0 is the fifth project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~50-million-parameter decoder-only Transformer built from scratch on 300,000 TinyStories (50,353,152 parameters) — 10 layers, d_model 512, 8 heads, SwiGLU d_ff 2048. It was trained and evaluated locally on his own hardware (RTX 5060) — 3,967 steps, final validation loss 1.8202 (perplexity 6.17), evaluation loss 1.8115 (perplexity 6.12), beating Noor Mini v1.0 (1.9098 / 6.75) on the same data — and published on Hugging Face on 7 December 2026: https://huggingface.co/Noor-Khan/noor-medium-v1.0"
+    };
+  }
+
   // Questions about Noor Vision v1.0, the fourth model in the program:
   // a Vision Transformer built from scratch on CIFAR-10 and published
   // on Hugging Face. Checked before the "about" branch for the same
@@ -504,7 +520,27 @@ export default function App() {
       });
       
       const [response] = await Promise.all([responsePromise, minDelayPromise]);
-      
+
+      // A 429 from the backend's 30/minute limiter used to fall into
+      // the catch below and answer with a local reply, so a user
+      // sending messages too fast got answers with no sign they were
+      // rate-limited and kept retrying instead of waiting. The backend
+      // sends Retry-After: 60 with the 429; surface it as its own
+      // message instead of the offline fallback.
+      if (response.status === 429) {
+        const retryAfter = response.headers.get("Retry-After") ?? "60";
+        const slowDownMsg: ChatMessage = {
+          id: newMessageId(),
+          query: query,
+          type: 'general',
+          title: 'Slow down',
+          ai_text: `You're sending messages a bit too fast — please wait about ${retryAfter} seconds and try again.`
+        };
+        setChatHistory(prev => [...prev, slowDownMsg]);
+        setActiveIndex(chatHistory.length + 1);
+        return;
+      }
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }

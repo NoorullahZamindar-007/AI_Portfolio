@@ -127,7 +127,7 @@ export const projectsData: Project[] = [
     id: "9",
     category: "Language Model",
     title: "Noor Nano v1.0",
-    thumbnail: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=900&auto=format&fit=crop",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-nano.svg",
     description: "A ~10-million-parameter causal language model built from scratch on TinyStories (10,492,416 parameters) — the first project in his 90-day model program, trained and evaluated locally on his RTX 4060 and published on Hugging Face, with final validation loss 2.3894 and test loss 2.3431.",
     technologies: ["Python", "PyTorch", "TinyStories", "Causal LM", "Hugging Face"],
     links: [
@@ -171,6 +171,19 @@ export const projectsData: Project[] = [
     technologies: ["Python", "PyTorch", "CIFAR-10", "Vision Transformer", "From Scratch", "Hugging Face"],
     links: [
       { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-vision-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
+  },
+  {
+    id: "13",
+    category: "Language Model",
+    title: "Noor Medium v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-medium.svg",
+    description: "A ~50-million-parameter decoder-only Transformer built from scratch on 300,000 TinyStories (50,353,152 parameters) — the fifth project in his 90-day model program, trained and evaluated locally on his RTX 5060 and published on Hugging Face on 7 December 2026, with final validation loss 1.8202 and evaluation loss 1.8115, beating Noor Mini v1.0 on the same data.",
+    technologies: ["Python", "PyTorch", "TinyStories", "Transformer", "Decoder-Only", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-medium-v1.0" },
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []

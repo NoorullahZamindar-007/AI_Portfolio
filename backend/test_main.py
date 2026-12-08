@@ -281,12 +281,42 @@ def test_knowledge_base_mentions_noor_vision():
     assert "0.7534" in prompt
 
 
+def test_noor_medium_questions_route_to_general_not_me():
+    # "tell me about Noor Medium" contains "about", so without a
+    # dedicated branch it hit the "me" card instead of answering about
+    # the fifth model. The reply must link the published Hugging Face
+    # model and state the measured TinyStories results — and a plain
+    # "what is a medium?" question must stay generic, not route here.
+    assert _intent("What is Noor Medium?") == "general"
+    reply = get_local_response("What is Noor Medium?")
+    assert "Noor Medium" in reply.ai_text
+    assert "TinyStories" in reply.ai_text
+    assert "noor-medium-v1.0" in reply.ai_text
+    assert "1.8202" in reply.ai_text
+    assert "1.8115" in reply.ai_text
+    assert _intent("Tell me about Noor Medium") == "general"
+    assert _intent("What is a medium?") == "general"
+    assert get_local_response("What is a medium?").ai_text.startswith(
+        "I can help you explore"
+    )
+
+
 def test_knowledge_base_mentions_noor_wiki():
     # The LLM path answers from the knowledge base, so the Wiki facts
     # must be in the rendered system prompt, not just the router.
     prompt = backend_main.get_system_prompt()
     assert "Noor Wiki" in prompt
     assert "25,178,880" in prompt
+
+
+def test_knowledge_base_mentions_noor_medium():
+    # The LLM path answers from the knowledge base, so the Medium facts
+    # must be in the rendered system prompt, not just the router.
+    prompt = backend_main.get_system_prompt()
+    assert "Noor Medium" in prompt
+    assert "50,353,152" in prompt
+    assert "1.8202" in prompt
+    assert "1.8115" in prompt
 
 
 def test_language_model_question_stays_generic():

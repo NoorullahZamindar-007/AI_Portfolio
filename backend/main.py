@@ -151,7 +151,7 @@ Rules:
   Example `ai_text` for "resume": "I have displayed Noorullah's professional journey above, covering AI training, data science, system management, teaching, freelancing, and technical support. Which experience would you like to know more about?"
 - If the user asks about education, university, college, school, degree, study, or where Noorullah learned, set intent to "general" and answer with his education details from the Knowledge Base.
 - If the user asks about skills, set intent to "skills".
-- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-12).
+- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-13).
 - If the user wants to contact him, set intent to "contact".
   CRITICAL FOR "contact" INTENT: You MUST set the `ai_text` to EXACTLY: "You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?"
 - For anything else (like follow-up questions about his journey, philosophy, etc.), set intent to "general".
@@ -256,6 +256,18 @@ def get_local_response(query: str) -> ChatResponse:
     # the same fix as bare "vision"/"wiki"/"mini" on 5 December.
     if _matches_any(q, ["ark ai", "founder", "startup", "your company"]):
         return ChatResponse(intent="general", ai_text="ARK AI is Noorullah's AI-first technology company, founded in February 2023 and publicly launched in November 2026. Based in Los Angeles with a second branch in Kabul, it builds practical AI products such as document Q&A (Knowledge AI), dashboards, and automation workflows.")
+
+    # Questions about Noor Medium v1.0, the fifth model in the program:
+    # a ~50-million-parameter decoder-only Transformer built from
+    # scratch on TinyStories and published on Hugging Face on 7
+    # December 2026. Checked before the "about" branch for the same
+    # reason as Noor Nano ("tell me about Noor Medium" contains
+    # "about"). Deliberately no "language model" keyword and no bare
+    # "medium": "What is a language model?" and "What is a medium?" are
+    # general questions, not questions about his model — only the model
+    # name routes here.
+    if _matches_any(q, ["noor medium"]):
+        return ChatResponse(intent="general", ai_text="Noor Medium v1.0 is the fifth project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~50-million-parameter decoder-only Transformer built from scratch on 300,000 TinyStories (50,353,152 parameters) — 10 layers, d_model 512, 8 heads, SwiGLU d_ff 2048. It was trained and evaluated locally on his own hardware (RTX 5060) — 3,967 steps, final validation loss 1.8202 (perplexity 6.17), evaluation loss 1.8115 (perplexity 6.12), beating Noor Mini v1.0 (1.9098 / 6.75) on the same data — and published on Hugging Face on 7 December 2026: https://huggingface.co/Noor-Khan/noor-medium-v1.0")
 
     # Questions about Noor Vision v1.0, the fourth model in the program:
     # a Vision Transformer built from scratch on CIFAR-10 and published
