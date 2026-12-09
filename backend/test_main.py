@@ -467,6 +467,21 @@ def test_chat_endpoint_accepts_long_history(monkeypatch):
     assert response.json()["intent"] == "general"
 
 
+def test_chat_endpoint_rejects_overlong_query(monkeypatch):
+    # The frontend caps its inputs at this limit, so the contract must
+    # hold: a query over 2000 chars is a 422, not a 200 answered
+    # silently by the local router. A query at exactly the limit still
+    # answers.
+    monkeypatch.setattr(backend_main, "client", None)
+    _reset_rate_limit()
+    with TestClient(app) as client:
+        overlong = client.post("/api/chat", json={"query": "x" * 2001})
+        at_limit = client.post("/api/chat", json={"query": "x" * 2000})
+
+    assert overlong.status_code == 422
+    assert at_limit.status_code == 200
+
+
 def test_chat_endpoint_rate_limits_after_30_requests_per_minute(monkeypatch):
     # The endpoint costs Groq quota, so an open URL must not be
     # hammerable: 30 requests in a minute pass, the 31st is rejected.

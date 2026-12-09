@@ -9,6 +9,13 @@ import { useTypewriterPlaceholder } from './hooks/useTypewriterPlaceholder';
 
 type ViewState = 'landing' | 'chat';
 
+// The backend rejects queries over 2000 chars (ChatRequest.query
+// max_length=2000) with a 422, which the chat fetch treats as a failed
+// request and silently answers with the local fallback — so a long
+// paste lost its LLM answer with no sign why. Cap both chat inputs at
+// the same limit so an over-long query can never be sent.
+const MAX_QUERY_LENGTH = 2000;
+
 // crypto.randomUUID() is only available in secure contexts (HTTPS or
 // localhost); on plain-HTTP origins it is undefined and creating a chat
 // message would crash. Fall back to a timestamp + random suffix there.
@@ -763,6 +770,7 @@ function LandingView({ onQuery, theme }: { onQuery: (q: string, t: ChatMessage['
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
             placeholder={dynamicPlaceholder} 
+            maxLength={MAX_QUERY_LENGTH}
             className={`w-full backdrop-blur-2xl border shadow-[0_8px_32px_rgba(0,0,0,0.06)] rounded-full py-4 pl-6 pr-14 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 transition-all placeholder:text-slate-500 ${
               theme === 'dark' 
                 ? 'bg-zinc-900/40 border-zinc-800/60 text-zinc-100' 
@@ -1023,6 +1031,7 @@ function ChatView({
             onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
             placeholder={dynamicPlaceholder} 
             disabled={isTyping}
+            maxLength={MAX_QUERY_LENGTH}
             className={`w-full shadow-[0_8px_32px_rgba(0,0,0,0.06)] border rounded-full py-4 pl-6 pr-14 text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500/50 transition-all placeholder-zinc-400 disabled:opacity-60 disabled:cursor-not-allowed ${
               theme === 'dark' 
                 ? 'bg-zinc-900/60 border-zinc-800/80 text-zinc-100' 
