@@ -36,7 +36,25 @@ app.add_middleware(
 # 30 requests/minute leaves a real visitor plenty of headroom. The
 # budget is in-memory, so each worker process has its own; the health
 # and root endpoints are not limited.
-limiter = Limiter(key_func=get_remote_address)
+def _client_ip(request: Request) -> str:
+    # The backend runs on Render, which sits behind Cloudflare: every
+    # request arrives from a Render proxy address, so slowapi's
+    # get_remote_address (request.client.host) puts ALL visitors in one
+    # 30/minute bucket — one visitor's burst would 429 everyone else.
+    # Cloudflare writes the visitor's real address into
+    # CF-Connecting-IP and rejects a client-supplied value, so it is
+    # the trustworthy per-visitor key. Do NOT use X-Forwarded-For:
+    # Render appends to whatever the client sent, so its leftmost entry
+    # is client-forgeable and would let anyone mint a fresh budget per
+    # request. Without the header (local runs, direct access) fall back
+    # to the socket address.
+    connecting_ip = request.headers.get("cf-connecting-ip")
+    if connecting_ip:
+        return connecting_ip.strip()
+    return get_remote_address(request)
+
+
+limiter = Limiter(key_func=_client_ip)
 app.state.limiter = limiter
 
 

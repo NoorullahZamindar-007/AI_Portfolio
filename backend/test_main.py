@@ -504,6 +504,64 @@ def test_chat_endpoint_rate_limits_after_30_requests_per_minute(monkeypatch):
     assert response.headers["retry-after"] == "60"
 
 
+def test_rate_limit_is_per_visitor_behind_cloudflare(monkeypatch):
+    # The backend runs on Render behind Cloudflare, so every request
+    # arrives from a Render proxy address: keying the limiter on the
+    # socket address put ALL visitors in one 30/minute bucket, and one
+    # visitor's burst 429d everyone else. The limiter must key on
+    # CF-Connecting-IP instead, so each visitor gets their own budget.
+    monkeypatch.setattr(backend_main, "client", None)
+    _reset_rate_limit()
+    with TestClient(app) as client:
+        statuses = [
+            client.post(
+                "/api/chat",
+                json={"query": "hello"},
+                headers={"CF-Connecting-IP": "203.0.113.1"},
+            ).status_code
+            for _ in range(31)
+        ]
+        other_visitor = client.post(
+            "/api/chat",
+            json={"query": "hello"},
+            headers={"CF-Connecting-IP": "203.0.113.2"},
+        ).status_code
+
+    assert statuses[:30] == [200] * 30
+    assert statuses[30] == 429
+    assert other_visitor == 200
+
+
+def test_spoofed_x_forwarded_for_does_not_create_a_new_budget(monkeypatch):
+    # Render appends to whatever X-Forwarded-For the client sent, so
+    # its leftmost entry is client-forgeable: rotating it must not mint
+    # a fresh budget. The same CF-Connecting-IP with a different forged
+    # X-Forwarded-For still shares one bucket.
+    monkeypatch.setattr(backend_main, "client", None)
+    _reset_rate_limit()
+    with TestClient(app) as client:
+        for i in range(30):
+            response = client.post(
+                "/api/chat",
+                json={"query": "hello"},
+                headers={
+                    "CF-Connecting-IP": "203.0.113.1",
+                    "X-Forwarded-For": f"198.51.100.{i}",
+                },
+            )
+            assert response.status_code == 200
+        forged = client.post(
+            "/api/chat",
+            json={"query": "hello"},
+            headers={
+                "CF-Connecting-IP": "203.0.113.1",
+                "X-Forwarded-For": "198.51.100.99",
+            },
+        )
+
+    assert forged.status_code == 429
+
+
 def test_configured_groq_model_is_not_the_retired_llama_id():
     # Groq shut llama-3.3-70b-versatile down for free/developer-tier use
     # on 16 Aug 2026; calling it returns model_not_found and every chat

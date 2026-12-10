@@ -62,7 +62,10 @@ Returns `{"intent": "...", "ai_text": "..."}`. LLM calls time out after
 Rate limited to **30 requests per minute per IP** (HTTP 429 beyond
 that, with a `Retry-After` header) — the endpoint costs Groq quota, so
 an open URL must not be hammerable. The limit is in-memory per worker
-process; `/health` and `/` are not limited.
+process; `/health` and `/` are not limited. Behind Render/Cloudflare
+the per-visitor address comes from the `CF-Connecting-IP` header (the
+socket address is a Render proxy shared by all visitors); locally it
+falls back to the connecting address.
 
 ### `GET /health`
 
