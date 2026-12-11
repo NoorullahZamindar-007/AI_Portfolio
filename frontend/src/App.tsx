@@ -297,6 +297,22 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
+  // Questions about Noor PSD v1.0, the sixth model in the program:
+  // a from-scratch language model for writing Python drone scripts,
+  // built to run on a regular computer rather than a Jetson board.
+  // It is still in progress and NOT published, so the reply states
+  // no evaluation results and no Hugging Face link: none are
+  // published yet. Checked before the "about" branch for the same
+  // reason as the other models. No bare "psd": PSD is also a
+  // Photoshop file format, so "What is a PSD file?" is a general
+  // question — only the model name routes here, like the backend.
+  if (matchesAny(q, ['noor psd'])) {
+    return {
+      intent: 'general',
+      ai_text: "Noor PSD v1.0 is the sixth project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a from-scratch language model for writing Python drone scripts, built to run on a regular computer rather than a Jetson board. It is still in progress and has not been published on Hugging Face yet."
+    };
+  }
+
   // Questions about Noor Medium v1.0, the fifth model in the program:
   // a ~50-million-parameter decoder-only Transformer built from
   // scratch on TinyStories and published on Hugging Face on 7
