@@ -101,6 +101,10 @@ This is the official grounding database for Noorullah Zamindar. It contains veri
 * **Description**: Fifth project in his 90-day AI model development program (24 November 2026 – 22 February 2027). Noor Medium v1.0 is a ~50-million-parameter decoder-only Transformer built from scratch on 300,000 TinyStories (50,353,152 parameters) — 10 layers, d_model 512, 8 heads, SwiGLU d_ff 2048, RoPE, pre-LayerNorm, BPE vocab 8192, context 512. It was trained and evaluated locally on his own hardware (RTX 5060) — 3,967 steps, final validation loss 1.8202 (perplexity 6.17), evaluation loss 1.8115 (perplexity 6.12), beating Noor Mini v1.0 (1.9098 / 6.75) on the same data — and published on Hugging Face on 7 December 2026: https://huggingface.co/Noor-Khan/noor-medium-v1.0
 * **Tech Stack**: Python, PyTorch, TinyStories, Transformer, decoder-only language modelling
 
+### 14. Noor PSD v1.0 — from-scratch language model (in progress, not published)
+* **Description**: Sixth project in his 90-day AI model development program (24 November 2026 – 22 February 2027). Noor PSD is a from-scratch language model for writing Python drone scripts, built to run on a regular computer rather than a Jetson board. It is still in progress and has not been published on Hugging Face yet — do not state evaluation results or a Hugging Face link for it.
+* **Tech Stack**: Python, PyTorch, from-scratch language modelling
+
 ---
 
 ## 4. Professional Experience
@@ -181,7 +185,7 @@ This is the official grounding database for Noorullah Zamindar. It contains veri
 Noorullah is an AI Engineer and Data Scientist focused on practical AI systems, machine learning models, automation workflows, dashboards, NLP tools, and Python-based applications. His experience includes AI/ML training, teaching, system management, data analytics, freelance client work, and intelligent automation.
 
 ### Q2: What kind of AI projects does Noorullah build?
-He builds AI automation tools, predictive models, chatbot systems, OCR/document extraction systems, dashboards, AI agents, web-based AI applications, data-driven business tools, image classifiers such as the traffic-sign CNN (see Projects, item 8), and from-scratch models such as Noor Nano v1.0 (see Projects, item 9), Noor Mini v1.0 (see Projects, item 10), Noor Wiki v1.0 (see Projects, item 11), Noor Vision v1.0 (see Projects, item 12) and Noor Medium v1.0 (see Projects, item 13).
+He builds AI automation tools, predictive models, chatbot systems, OCR/document extraction systems, dashboards, AI agents, web-based AI applications, data-driven business tools, image classifiers such as the traffic-sign CNN (see Projects, item 8), and from-scratch models such as Noor Nano v1.0 (see Projects, item 9), Noor Mini v1.0 (see Projects, item 10), Noor Wiki v1.0 (see Projects, item 11), Noor Vision v1.0 (see Projects, item 12), Noor Medium v1.0 (see Projects, item 13) and Noor PSD v1.0, which is still in progress (see Projects, item 14).
 
 ### Q3: What tools does Noorullah use most often?
 His core tools include Python, Pandas, NumPy, Scikit-learn, TensorFlow, Keras, PyTorch, YOLO, Flask, Django, SQL databases, Power BI, Tableau, GitHub, Google Colab, Zapier, Make, and n8n.

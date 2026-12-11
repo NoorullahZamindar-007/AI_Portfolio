@@ -301,6 +301,45 @@ def test_noor_medium_questions_route_to_general_not_me():
     )
 
 
+def test_noor_psd_questions_route_to_general_not_me():
+    # "tell me about Noor PSD" contains "about", so without a
+    # dedicated branch it hit the "me" card instead of answering about
+    # the sixth model. The reply must say it is still in progress and
+    # not published — and must NOT state evaluation results or a
+    # Hugging Face link, because none are published yet.
+    assert _intent("What is Noor PSD?") == "general"
+    reply = get_local_response("What is Noor PSD?")
+    assert "Noor PSD" in reply.ai_text
+    assert "in progress" in reply.ai_text
+    assert "not been published" in reply.ai_text
+    assert "huggingface.co" not in reply.ai_text
+    assert _intent("Tell me about Noor PSD") == "general"
+
+
+def test_bare_psd_does_not_route_to_noor_psd():
+    # Bare "psd" is also a Photoshop file format: "What is a PSD
+    # file?" is a general question, not one about Noor PSD — only the
+    # model name routes to the in-progress reply.
+    assert _intent("What is a PSD file?") == "general"
+    assert get_local_response("What is a PSD file?").ai_text.startswith(
+        "I can help you explore"
+    )
+    assert _intent("How do I open a PSD in Photoshop?") == "general"
+    # The named model must still answer.
+    assert "Noor PSD" in get_local_response("What is Noor PSD?").ai_text
+
+
+def test_knowledge_base_mentions_noor_psd():
+    # The LLM path answers from the knowledge base, so the PSD facts
+    # must be in the rendered system prompt, not just the router. The
+    # entry states the model is in progress and unpublished, and the
+    # system prompt tells the LLM not to invent results or a link.
+    prompt = backend_main.get_system_prompt()
+    assert "Noor PSD" in prompt
+    assert "has not been published" in prompt
+    assert "do not state evaluation results" in prompt
+
+
 def test_knowledge_base_mentions_noor_wiki():
     # The LLM path answers from the knowledge base, so the Wiki facts
     # must be in the rendered system prompt, not just the router.
