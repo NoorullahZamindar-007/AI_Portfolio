@@ -297,6 +297,18 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
+  // Questions about Noor Math Tiny v1.0: a small from-scratch
+  // arithmetic model published on Hugging Face on 11 December 2026.
+  // Checked before the "about" branch for the same reason as the
+  // other models. No bare "math": "What is math?" is a general
+  // question, not one about the model, like the backend.
+  if (matchesAny(q, ['noor math'])) {
+    return {
+      intent: 'general',
+      ai_text: "Noor Math Tiny v1.0 is a small arithmetic model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027). It was published on Hugging Face on 11 December 2026: https://huggingface.co/Noor-Khan/noor-math-tiny-v1.0 — test exact-match 0.88975 overall (addition 0.999, subtraction 0.998, multiplication 0.646, division 0.916)."
+    };
+  }
+
   // Questions about Noor PSD v1.0, the sixth model in the program:
   // a from-scratch language model for writing Python drone scripts,
   // built to run on a regular computer rather than a Jetson board.
