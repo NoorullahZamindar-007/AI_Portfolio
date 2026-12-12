@@ -169,7 +169,7 @@ Rules:
   Example `ai_text` for "resume": "I have displayed Noorullah's professional journey above, covering AI training, data science, system management, teaching, freelancing, and technical support. Which experience would you like to know more about?"
 - If the user asks about education, university, college, school, degree, study, or where Noorullah learned, set intent to "general" and answer with his education details from the Knowledge Base.
 - If the user asks about skills, set intent to "skills".
-- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor PSD, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-14). Noor PSD is still in progress and has no published results or Hugging Face link — say so rather than inventing them.
+- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor PSD, Noor Math Tiny, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-15). Noor PSD is still in progress and has no published results or Hugging Face link — say so rather than inventing them.
 - If the user wants to contact him, set intent to "contact".
   CRITICAL FOR "contact" INTENT: You MUST set the `ai_text` to EXACTLY: "You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?"
 - For anything else (like follow-up questions about his journey, philosophy, etc.), set intent to "general".
@@ -274,6 +274,15 @@ def get_local_response(query: str) -> ChatResponse:
     # the same fix as bare "vision"/"wiki"/"mini" on 5 December.
     if _matches_any(q, ["ark ai", "founder", "startup", "your company"]):
         return ChatResponse(intent="general", ai_text="ARK AI is Noorullah's AI-first technology company, founded in February 2023 and publicly launched in November 2026. Based in Los Angeles with a second branch in Kabul, it builds practical AI products such as document Q&A (Knowledge AI), dashboards, and automation workflows.")
+
+    # Questions about Noor Math Tiny v1.0: a small from-scratch
+    # arithmetic model published on Hugging Face on 11 December 2026.
+    # Checked before the "about" branch for the same reason as the
+    # other models ("tell me about Noor Math Tiny" contains "about").
+    # No bare "math": "What is math?" is a general question, not one
+    # about the model — only the model name routes here.
+    if _matches_any(q, ["noor math"]):
+        return ChatResponse(intent="general", ai_text="Noor Math Tiny v1.0 is a small arithmetic model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027). It was published on Hugging Face on 11 December 2026: https://huggingface.co/Noor-Khan/noor-math-tiny-v1.0 — test exact-match 0.88975 overall (addition 0.999, subtraction 0.998, multiplication 0.646, division 0.916).")
 
     # Questions about Noor PSD v1.0, the sixth model in the program:
     # a from-scratch language model for writing Python drone scripts,
@@ -434,9 +443,15 @@ async def chat_endpoint(request: Request, body: ChatRequest):
 
         # Bound the reply: max_tokens=1000 normally caps this, but a
         # model can still return a long tail; an unbounded ai_text would
-        # stream in the frontend at 8ms/char for a very long time.
+        # stream in the frontend at 8ms/char for a very long time. Cap
+        # at 4000 characters *including* the ellipsis: the frontend
+        # sends this reply back as history on the next question, and
+        # ChatMessageModel rejects content over 4000 characters — a
+        # 4001-character truncated reply made every following question
+        # in the session fail validation and fall back to the local
+        # router.
         if len(ai_text) > 4000:
-            ai_text = ai_text[:4000].rstrip() + "…"
+            ai_text = ai_text[:3999].rstrip() + "…"
 
         return ChatResponse(
             intent=intent,

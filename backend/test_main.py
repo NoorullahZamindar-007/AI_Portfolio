@@ -316,6 +316,34 @@ def test_noor_psd_questions_route_to_general_not_me():
     assert _intent("Tell me about Noor PSD") == "general"
 
 
+def test_noor_math_tiny_questions_route_to_general_not_me():
+    # "tell me about Noor Math Tiny" contains "about", so without a
+    # dedicated branch it hit the "me" card instead of answering about
+    # the model. The reply must link the published Hugging Face model
+    # and state the measured test exact-match — and a plain "what is
+    # math?" question must stay generic, not route here.
+    assert _intent("What is Noor Math Tiny?") == "general"
+    reply = get_local_response("What is Noor Math Tiny?")
+    assert "Noor Math Tiny" in reply.ai_text
+    assert "noor-math-tiny-v1.0" in reply.ai_text
+    assert "0.88975" in reply.ai_text
+    assert "0.646" in reply.ai_text
+    assert _intent("Tell me about Noor Math Tiny") == "general"
+    assert _intent("What is math?") == "general"
+    assert get_local_response("What is math?").ai_text.startswith(
+        "I can help you explore"
+    )
+
+
+def test_knowledge_base_mentions_noor_math_tiny():
+    # The LLM path answers from the knowledge base, so the Math Tiny
+    # facts must be in the rendered system prompt, not just the router.
+    prompt = backend_main.get_system_prompt()
+    assert "Noor Math Tiny" in prompt
+    assert "0.88975" in prompt
+    assert "published on Hugging Face on 11 December 2026" in prompt
+
+
 def test_bare_psd_does_not_route_to_noor_psd():
     # Bare "psd" is also a Photoshop file format: "What is a PSD
     # file?" is a general question, not one about Noor PSD — only the
@@ -729,3 +757,26 @@ def test_llm_intent_is_normalised_and_unknown_intents_fall_back(monkeypatch):
     assert response.status_code == 200
     assert response.json()["intent"] == "general"
     assert response.json()["ai_text"] == "I'm not quite sure how to answer that."
+
+def test_truncated_llm_reply_still_validates_as_history(monkeypatch):
+    # A truncated reply used to be 4000 chars + the ellipsis = 4001,
+    # one over ChatMessageModel's content limit: the frontend sends
+    # the reply back as history, so every later question in the
+    # session failed validation (422) and silently fell back to the
+    # local router. The capped reply must round-trip as history.
+    import json as _json
+
+    long_text = "word " * 1200  # 6000 chars
+    _client_with_llm_content(
+        monkeypatch, _json.dumps({"intent": "general", "ai_text": long_text})
+    )
+    response = _post_chat("hello")
+    assert response.status_code == 200
+    ai_text = response.json()["ai_text"]
+    assert len(ai_text) <= 4000
+    assert ai_text.endswith("…")
+    # Must validate as a history message on the next request.
+    ChatRequest(
+        query="follow-up",
+        history=[{"role": "assistant", "content": ai_text}],
+    )
