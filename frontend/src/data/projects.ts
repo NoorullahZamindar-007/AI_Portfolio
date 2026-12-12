@@ -187,5 +187,18 @@ export const projectsData: Project[] = [
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []
+  },
+  {
+    id: "14",
+    category: "Arithmetic Model",
+    title: "Noor Math Tiny v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-math-tiny.svg",
+    description: "A small arithmetic model built from scratch as part of his 90-day model program — published on Hugging Face on 11 December 2026, with test exact-match 0.88975 overall (addition 0.999, subtraction 0.998, multiplication 0.646, division 0.916).",
+    technologies: ["Arithmetic", "From Scratch", "Small Model", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-math-tiny-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
   }
 ];
