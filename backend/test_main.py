@@ -780,3 +780,24 @@ def test_truncated_llm_reply_still_validates_as_history(monkeypatch):
         query="follow-up",
         history=[{"role": "assistant", "content": ai_text}],
     )
+
+
+def test_every_skill_chip_routes_to_skills():
+    # Every skill chip in frontend/src/data/skills.ts sends "Tell me
+    # about your experience with X.", but 25 of the 43 skills were not
+    # router keywords: the word "experience" sent them to the resume
+    # branch (and GitHub to contact), contradicting the UI that
+    # generated the query. Keep this list in sync with skills.ts.
+    skills = [
+        "Python", "Pandas", "NumPy", "SciPy", "Matplotlib", "Scikit-learn",
+        "TensorFlow", "Keras", "PyTorch", "YOLO", "Classification",
+        "Regression", "Clustering", "Forecasting", "AI Agents",
+        "RAG Concepts", "LLM APIs", "Zapier", "Make", "n8n", "Webhooks",
+        "JSON Automation", "Flask", "Django", "REST APIs", "HTML", "CSS",
+        "Bootstrap", "Tailwind CSS", "MySQL", "SQL Server", "SQLite",
+        "Power BI", "Tableau", "Dashboards", "Reporting", "Git", "GitHub",
+        "VS Code", "Anaconda", "Google Colab", "Documentation", "Teaching",
+    ]
+    for skill in skills:
+        query = f"Tell me about your experience with {skill}."
+        assert _intent(query) == "skills", query

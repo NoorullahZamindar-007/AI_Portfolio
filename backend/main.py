@@ -235,6 +235,14 @@ def get_local_response(query: str) -> ChatResponse:
     if _matches_any(q, ["project", "portfolio", "emotion", "email agent", "auto-responder", "responder", "bot", "chatbot", "invoice", "reservation", "pos", "traffic sign", "sign classifier", "sign classification"]):
         return ChatResponse(intent="projects", ai_text="I have displayed Noorullah's projects above, including AI automation, machine learning, chatbot, OCR, web application, and POS analytics work.")
 
+    # Skill chips ask "Tell me about your experience with X." for every
+    # skill in skills.ts, but Make/GitHub/Teaching/Documentation are
+    # ordinary words (no bare keywords) and "github" is a contact
+    # keyword below, so those four chips misrouted to contact/resume.
+    # The chip phrase form is unambiguous; check it before contact.
+    if _matches_any(q, ["experience with make", "experience with github", "experience with teaching", "experience with documentation"]):
+        return ChatResponse(intent="skills", ai_text="Noorullah's core strengths include Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and tools like Zapier, Make, and n8n.")
+
     if _matches_any(q, ["contact", "email", "linkedin", "github"]):
         return ChatResponse(intent="contact", ai_text="You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?")
 
@@ -252,7 +260,7 @@ def get_local_response(query: str) -> ChatResponse:
     # never mentioned the tool asked about, and "experience with Power
     # BI" hit the resume branch on the word "experience" instead.
     # No bare "make": it is an ordinary word, unlike the tool names.
-    if _matches_any(q, ["skill", "stack", "technology", "python", "machine learning", "deep learning", "data science", "computer vision", "neural", "nlp", "automation", "pytorch", "django", "yolo", "sql", "tensorflow", "keras", "scikit-learn", "sklearn", "flask", "power bi", "tableau", "rag", "llm", "n8n", "zapier", "opencv", "pandas", "numpy"]):
+    if _matches_any(q, ["skill", "stack", "technology", "python", "machine learning", "deep learning", "data science", "computer vision", "neural", "nlp", "automation", "pytorch", "django", "yolo", "sql", "tensorflow", "keras", "scikit-learn", "sklearn", "flask", "power bi", "tableau", "rag", "llm", "n8n", "zapier", "opencv", "pandas", "numpy", "scipy", "matplotlib", "classification", "regression", "clustering", "forecasting", "ai agents", "webhook", "rest apis", "html", "css", "bootstrap", "tailwind", "mysql", "sqlite", "dashboard", "reporting", "git", "vs code", "anaconda", "colab"]):
         return ChatResponse(intent="skills", ai_text="Noorullah's core strengths include Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and tools like Zapier, Make, and n8n.")
 
     # Bare "work" used to sit in this list, so "How does it work?" (work

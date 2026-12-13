@@ -237,6 +237,18 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
+  // Skill chips ask "Tell me about your experience with X." for every
+  // skill in skills.ts, but Make/GitHub/Teaching/Documentation are
+  // ordinary words (no bare keywords) and 'github' is a contact
+  // keyword below, so those four chips misrouted. The chip phrase
+  // form is unambiguous; check it before contact, like the backend.
+  if (matchesAny(q, ['experience with make', 'experience with github', 'experience with teaching', 'experience with documentation'])) {
+    return {
+      intent: 'skills',
+      ai_text: "Noorullah's core strengths are Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and workflow tools like Zapier, Make, and n8n."
+    };
+  }
+
   if (matchesAny(q, ['contact', 'email', 'linkedin', 'github'])) {
     // Same wording the backend's local fallback and the LLM system prompt use,
     // so offline replies don't drift between the frontend and backend copies.
@@ -263,7 +275,7 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // BI" hit the resume branch on the word "experience" instead.
   // No bare 'make': it is an ordinary word. Keep in parity with the
   // backend router.
-  if (matchesAny(q, ['skill', 'stack', 'technology', 'python', 'machine learning', 'deep learning', 'data science', 'computer vision', 'neural', 'nlp', 'automation', 'pytorch', 'django', 'yolo', 'sql', 'tensorflow', 'keras', 'scikit-learn', 'sklearn', 'flask', 'power bi', 'tableau', 'rag', 'llm', 'n8n', 'zapier', 'opencv', 'pandas', 'numpy'])) {
+  if (matchesAny(q, ['skill', 'stack', 'technology', 'python', 'machine learning', 'deep learning', 'data science', 'computer vision', 'neural', 'nlp', 'automation', 'pytorch', 'django', 'yolo', 'sql', 'tensorflow', 'keras', 'scikit-learn', 'sklearn', 'flask', 'power bi', 'tableau', 'rag', 'llm', 'n8n', 'zapier', 'opencv', 'pandas', 'numpy', 'scipy', 'matplotlib', 'classification', 'regression', 'clustering', 'forecasting', 'ai agents', 'webhook', 'rest apis', 'html', 'css', 'bootstrap', 'tailwind', 'mysql', 'sqlite', 'dashboard', 'reporting', 'git', 'vs code', 'anaconda', 'colab'])) {
     return {
       intent: 'skills',
       ai_text: "Noorullah's core strengths are Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and workflow tools like Zapier, Make, and n8n."
