@@ -249,12 +249,29 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
-  if (matchesAny(q, ['contact', 'email', 'linkedin', 'github'])) {
+  // Natural contact phrasings added for parity with the backend:
+  // "What's your phone number?", "How can I get in touch?" and "How
+  // do I reach you?" carried none of the keywords and fell through to
+  // the generic reply instead of showing the contact card. Phrases
+  // only, no bare 'phone'/'whatsapp', so questions about the WhatsApp
+  // support-bot project still route to projects above.
+  if (matchesAny(q, ['contact', 'email', 'linkedin', 'github', 'phone number', 'whatsapp number', 'get in touch', 'reach you', 'reach him'])) {
     // Same wording the backend's local fallback and the LLM system prompt use,
     // so offline replies don't drift between the frontend and backend copies.
     return {
       intent: 'contact',
       ai_text: "You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?"
+    };
+  }
+
+  // Location questions, mirroring the backend router: "Where are you
+  // based?" / "Where do you live?" matched no branch and got the
+  // generic reply, even though the landing page states Kabul,
+  // Afghanistan. Phrase forms only, like the backend.
+  if (matchesAny(q, ['where are you based', 'where do you live', 'where are you from', 'your location'])) {
+    return {
+      intent: 'general',
+      ai_text: "Noorullah is based in Kabul, Afghanistan."
     };
   }
 
