@@ -243,8 +243,23 @@ def get_local_response(query: str) -> ChatResponse:
     if _matches_any(q, ["experience with make", "experience with github", "experience with teaching", "experience with documentation"]):
         return ChatResponse(intent="skills", ai_text="Noorullah's core strengths include Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and tools like Zapier, Make, and n8n.")
 
-    if _matches_any(q, ["contact", "email", "linkedin", "github"]):
+    # Natural contact phrasings carried none of the keywords above, so
+    # "What's your phone number?", "How can I get in touch?" and "How
+    # do I reach you?" fell through to the generic reply instead of
+    # showing the contact card. Phrases only, no bare "phone"/"reach":
+    # "Do you build phone apps?" is not a contact question, and bare
+    # "whatsapp" would steal questions about the WhatsApp support-bot
+    # project (the projects branch above already claims those).
+    if _matches_any(q, ["contact", "email", "linkedin", "github", "phone number", "whatsapp number", "get in touch", "reach you", "reach him"]):
         return ChatResponse(intent="contact", ai_text="You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?")
+
+    # Location questions ("Where are you based?", "Where do you
+    # live?") matched no branch and got the generic reply, even though
+    # the knowledge base and the landing page both state Kabul,
+    # Afghanistan. Phrase forms only: bare "based"/"live" are ordinary
+    # words ("a USA-based client", "live demo").
+    if _matches_any(q, ["where are you based", "where do you live", "where are you from", "your location"]):
+        return ChatResponse(intent="general", ai_text="Noorullah is based in Kabul, Afghanistan.")
 
     if _matches_any(q, ["education", "university", "study", "studied", "learn", "college", "school", "degree", "bachelor", "rana", "alagappa", "storai"]):
         return ChatResponse(intent="general", ai_text="Noorullah studied Bachelor of Computer Science in Software Engineering at Rana University, Afghanistan. He is also pursuing a Bachelor of Business Administration at Alagappa University, India through an ICCR scholarship. He completed a Diploma in English Language at Storai Institute, Afghanistan, and high school at Abdul Qayum Wardak High School, Afghanistan.")

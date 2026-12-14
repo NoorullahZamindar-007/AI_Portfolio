@@ -801,3 +801,33 @@ def test_every_skill_chip_routes_to_skills():
     for skill in skills:
         query = f"Tell me about your experience with {skill}."
         assert _intent(query) == "skills", query
+
+
+def test_natural_contact_phrasings_route_to_contact():
+    # None of these carried a contact keyword, so they fell through to
+    # the generic reply instead of showing the contact card.
+    for query in [
+        "What's your phone number?",
+        "What's your WhatsApp number?",
+        "How can I get in touch?",
+        "How do I reach you?",
+        "How can I reach him?",
+    ]:
+        assert _intent(query) == "contact", query
+    # The WhatsApp support-bot project must still route to projects:
+    # only the "whatsapp number" phrase is a contact keyword.
+    assert _intent("Tell me about your WhatsApp bot") == "projects"
+
+
+def test_location_questions_answer_kabul():
+    # Location questions matched no branch and got the generic reply,
+    # even though the knowledge base states Kabul, Afghanistan.
+    for query in [
+        "Where are you based?",
+        "Where do you live?",
+        "Where are you from?",
+        "What is your location?",
+    ]:
+        response = get_local_response(query)
+        assert response.intent == "general", query
+        assert "Kabul, Afghanistan" in response.ai_text, query
