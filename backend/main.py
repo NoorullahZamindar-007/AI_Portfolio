@@ -232,7 +232,7 @@ def get_local_response(query: str) -> ChatResponse:
     # here for the same reason: "Tell me about the traffic sign
     # classifier" contains "about", so without them it fell through to
     # the "me" branch instead of projects.
-    if _matches_any(q, ["project", "portfolio", "emotion", "email agent", "auto-responder", "responder", "bot", "chatbot", "invoice", "reservation", "pos", "traffic sign", "sign classifier", "sign classification"]):
+    if _matches_any(q, ["project", "portfolio", "emotion", "email agent", "auto-responder", "responder", "bot", "chatbot", "invoice", "reservation", "pos", "traffic sign", "sign classifier", "sign classification", "social media auto-post", "auto-post generator", "social media generator"]):
         return ChatResponse(intent="projects", ai_text="I have displayed Noorullah's projects above, including AI automation, machine learning, chatbot, OCR, web application, and POS analytics work.")
 
     # Skill chips ask "Tell me about your experience with X." for every

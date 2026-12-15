@@ -418,6 +418,15 @@ def test_traffic_sign_question_routes_to_projects_not_me():
     assert _intent("Tell me about the traffic sign classification model") == "projects"
 
 
+def test_social_media_project_title_routes_to_projects_not_me():
+    # The carousel project "AI Social Media Auto-Post Generator"
+    # contains "about" in "Tell me about ...", so its exact title
+    # used to hit the "me" branch instead of projects.
+    assert _intent("Tell me about the AI Social Media Auto-Post Generator") == "projects"
+    assert _intent("What is the social media generator?") == "projects"
+    assert _intent("What is social media?") == "general"
+
+
 def test_founder_question_answers_about_ark_ai():
     assert _intent("Who founded ARK AI?") == "general"
     assert "ARK AI" in get_local_response("Who founded ARK AI?").ai_text
