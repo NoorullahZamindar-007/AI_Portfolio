@@ -229,8 +229,11 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // 'traffic sign' / 'sign classifier' / 'sign classification' added
   // for parity with the backend: "Tell me about the traffic sign
   // classifier" contains "about", so without them it fell through to
-  // the About Me branch instead of projects.
-  if (matchesAny(q, ['project', 'portfolio', 'emotion', 'email agent', 'auto-responder', 'responder', 'bot', 'chatbot', 'invoice', 'reservation', 'pos', 'traffic sign', 'sign classifier', 'sign classification'])) {
+  // the About Me branch instead of projects. The social-media
+  // phrases mirror the backend for the displayed "AI Social Media
+  // Auto-Post Generator" project; phrase-scoped so "What is social
+  // media?" stays a general question.
+  if (matchesAny(q, ['project', 'portfolio', 'emotion', 'email agent', 'auto-responder', 'responder', 'bot', 'chatbot', 'invoice', 'reservation', 'pos', 'traffic sign', 'sign classifier', 'sign classification', 'social media auto-post', 'auto-post generator', 'social media generator'])) {
     return {
       intent: 'projects',
       ai_text: "I have loaded Noorullah's project portfolio above, including AI automation, machine learning, chatbot, OCR, web app, and POS analytics work."
