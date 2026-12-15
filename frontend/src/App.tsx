@@ -560,13 +560,15 @@ export default function App() {
       // Enforce a minimum 1.5s typing animation for a realistic feel
       const minDelayPromise = new Promise(resolve => setTimeout(resolve, 1500));
       
-      const historyPayload = chatHistory.flatMap(msg => {
-        const msgs = [{ role: 'user', content: msg.query }];
-        if (msg.ai_text) {
-          msgs.push({ role: 'assistant', content: msg.ai_text });
-        }
-        return msgs;
-      });
+      // Each exchange is stored as a pair of entries carrying the same
+      // query: the user entry (no ai_text) and the AI entry (with
+      // ai_text). Emit one history message per stored entry, or every
+      // prior question reaches the LLM twice.
+      const historyPayload = chatHistory.map(msg =>
+        msg.ai_text
+          ? { role: 'assistant', content: msg.ai_text }
+          : { role: 'user', content: msg.query }
+      );
 
       // Send only what the backend keeps: its validator trims history to
       // the most recent 30 messages, so an unbounded payload just grows
