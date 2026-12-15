@@ -1004,7 +1004,7 @@ function ChatView({
 
               {activeMessage?.ai_text ? (
                 <div className="w-full flex justify-start mb-6">
-                  <div className={`px-6 py-4 rounded-2xl rounded-bl-sm shadow-sm text-[15px] max-w-[85%] leading-relaxed transition-colors duration-500 ${
+                  <div className={`px-6 py-4 rounded-2xl rounded-bl-sm shadow-sm text-[15px] max-w-[85%] leading-relaxed whitespace-pre-line transition-colors duration-500 ${
                     theme === 'dark' 
                       ? 'bg-zinc-900 text-zinc-200 border border-zinc-800/80' 
                       : 'bg-slate-100 text-slate-800 border border-slate-200/50'
