@@ -250,7 +250,15 @@ def get_local_response(query: str) -> ChatResponse:
     # "Do you build phone apps?" is not a contact question, and bare
     # "whatsapp" would steal questions about the WhatsApp support-bot
     # project (the projects branch above already claims those).
-    if _matches_any(q, ["contact", "email", "linkedin", "github", "phone number", "whatsapp number", "get in touch", "reach you", "reach him"]):
+    # Hiring/availability phrasings had the same gap: "Can I hire
+    # you?", "Are you available for work?" and "Are you open to
+    # work?" got the generic reply, and "How can I hire Noorullah?"
+    # hit the "me" branch on his name. They belong on the contact
+    # card; the reply wording below makes no availability claim.
+    # Phrases only, no bare "hire"/"available"/"freelance": "What
+    # is hiring?" is a general question, and "Tell me about your
+    # freelance experience" must keep routing to resume.
+    if _matches_any(q, ["contact", "email", "linkedin", "github", "phone number", "whatsapp number", "get in touch", "reach you", "reach him", "hire you", "hire him", "hire noorullah", "available for work", "available for hire", "available for freelance", "available to work", "open to work", "open for work", "open to freelance", "work with you", "work with him"]):
         return ChatResponse(intent="contact", ai_text="You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?")
 
     # Location questions ("Where are you based?", "Where do you

@@ -840,3 +840,23 @@ def test_location_questions_answer_kabul():
         response = get_local_response(query)
         assert response.intent == "general", query
         assert "Kabul, Afghanistan" in response.ai_text, query
+
+
+def test_hiring_and_availability_questions_route_to_contact():
+    # Hiring/availability phrasings carried no contact keyword, so
+    # they fell through to the generic reply ("How can I hire
+    # Noorullah?" even hit the "me" branch on his name) instead of
+    # showing the contact card.
+    for query in [
+        "Can I hire you?",
+        "How can I hire Noorullah?",
+        "Are you available for work?",
+        "Are you available for freelance work?",
+        "Are you open to work?",
+        "Can I work with you?",
+    ]:
+        assert _intent(query) == "contact", query
+    # Phrase-scoped only: general questions and experience questions
+    # must not be stolen by bare "hire"/"available"/"freelance".
+    assert _intent("What is hiring?") == "general"
+    assert _intent("Tell me about your freelance experience.") == "resume"
