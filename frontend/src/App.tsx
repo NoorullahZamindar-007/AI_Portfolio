@@ -258,7 +258,11 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // the generic reply instead of showing the contact card. Phrases
   // only, no bare 'phone'/'whatsapp', so questions about the WhatsApp
   // support-bot project still route to projects above.
-  if (matchesAny(q, ['contact', 'email', 'linkedin', 'github', 'phone number', 'whatsapp number', 'get in touch', 'reach you', 'reach him'])) {
+  // Hiring/availability phrases mirror the backend: "Can I hire
+  // you?" / "Are you open to work?" belong on the contact card
+  // (wording below makes no availability claim). Phrases only, no
+  // bare 'hire'/'available'/'freelance'.
+  if (matchesAny(q, ['contact', 'email', 'linkedin', 'github', 'phone number', 'whatsapp number', 'get in touch', 'reach you', 'reach him', 'hire you', 'hire him', 'hire noorullah', 'available for work', 'available for hire', 'available for freelance', 'available to work', 'open to work', 'open for work', 'open to freelance', 'work with you', 'work with him'])) {
     // Same wording the backend's local fallback and the LLM system prompt use,
     // so offline replies don't drift between the frontend and backend copies.
     return {
