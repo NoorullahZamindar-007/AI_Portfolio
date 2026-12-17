@@ -880,3 +880,27 @@ def test_work_history_phrasings_route_to_resume():
     # be stolen by the new phrases.
     assert _intent("How does it work?") == "general"
     assert _intent("Can I work with you?") == "contact"
+
+
+def test_models_and_hugging_face_questions_answer_with_profile():
+    # Only individual model names routed anywhere, so questions about
+    # his models as a whole or his Hugging Face profile fell through
+    # to the generic reply that never mentioned the published models.
+    for query in [
+        "Show me your models",
+        "What models have you built?",
+        "Which models did you train?",
+        "What is your Hugging Face profile?",
+        "Are your models on Hugging Face?",
+    ]:
+        response = get_local_response(query)
+        assert response.intent == "general", query
+        assert "https://huggingface.co/Noor-Khan" in response.ai_text, query
+    # Specific-model questions still get that model's facts, and the
+    # general "What is Hugging Face?" question is not stolen.
+    assert "Noor Nano v1.0" in get_local_response(
+        "Tell me about Noor Nano on Hugging Face"
+    ).ai_text
+    assert "I can help you explore" in get_local_response(
+        "What is Hugging Face?"
+    ).ai_text

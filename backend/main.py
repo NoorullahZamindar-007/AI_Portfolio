@@ -399,6 +399,18 @@ def get_local_response(query: str) -> ChatResponse:
     if _matches_any(q, ["noor nano", "tiny stories", "own model", "your model", "model program"]):
         return ChatResponse(intent="general", ai_text="Noor Nano v1.0 is the first project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~10-million-parameter causal language model built from scratch on TinyStories (10,492,416 parameters). It was trained and evaluated locally on his own hardware (RTX 4060) and published on Hugging Face: https://huggingface.co/Noor-Khan/noor-nano-v1.0 — final validation loss 2.3894 (perplexity 10.91), test loss 2.3431 (perplexity 10.41).")
 
+    # Questions about his models as a whole, or his Hugging Face
+    # profile, fell through to the generic reply: only individual
+    # model names and "your model" (singular) routed anywhere, so
+    # "Show me your models", "What models have you built?" and
+    # "What is your Hugging Face profile?" never mentioned the
+    # published models. Checked after every specific-model branch
+    # above so "Tell me about Noor Nano on Hugging Face" still gets
+    # the Noor Nano facts. Phrase-scoped only: "What is Hugging
+    # Face?" is a general question, not one about his profile.
+    if _matches_any(q, ["your models", "models have you", "models did you", "hugging face profile", "your hugging face"]):
+        return ChatResponse(intent="general", ai_text="Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium and Noor Math Tiny v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details.")
+
     # "What is your name?" used to fall through to the generic reply
     # even though it is an about-me question. "your name" as a phrase
     # is safe here: project questions ("what is the name of the ...")

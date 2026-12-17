@@ -444,6 +444,21 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
+  // Questions about his models as a whole, or his Hugging Face
+  // profile, fell through to the generic reply: only individual
+  // model names and "your model" (singular) routed anywhere, so
+  // "Show me your models" and "What is your Hugging Face profile?"
+  // never mentioned the published models. Checked after every
+  // specific-model branch above, like the backend, and
+  // phrase-scoped so "What is Hugging Face?" stays a general
+  // question.
+  if (matchesAny(q, ['your models', 'models have you', 'models did you', 'hugging face profile', 'your hugging face'])) {
+    return {
+      intent: 'general',
+      ai_text: "Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium and Noor Math Tiny v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details."
+    };
+  }
+
   // "What is your name?" used to fall through to the generic reply
   // even though it is an about-me question. "your name" as a phrase
   // is safe here: project questions ("what is the name of the ...")
