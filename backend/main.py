@@ -292,7 +292,14 @@ def get_local_response(query: str) -> ChatResponse:
     # "cv" and "curriculum vitae" were missing, so "Can I see your CV?"
     # fell through to the generic reply even though the Portfolio site
     # has a Download CV button and "Download your resume" routes here.
-    if _matches_any(q, ["experience", "resume", "cv", "curriculum vitae", "work experience", "work history", "job", "trainer", "undp"]):
+    # Work-history phrasings had the same gap: "Where have you
+    # worked?", "Where did you work before?", "Who have you worked
+    # for?" and "Where do you work now?" carried none of the keywords
+    # above and got the generic reply instead of the timeline.
+    # Phrases only, still no bare "work"/"worked": "How does it
+    # work?" is a general question, and "Can I work with you?" is
+    # claimed by the contact branch above.
+    if _matches_any(q, ["experience", "resume", "cv", "curriculum vitae", "work experience", "work history", "employment history", "work background", "where have you worked", "where did you work", "where do you work", "worked for", "job", "trainer", "undp"]):
         return ChatResponse(intent="resume", ai_text="I have displayed Noorullah's professional journey above, covering AI training, data science, system management, teaching, freelancing, and technical support.")
 
     # Questions about ARK AI used to fall through to the generic reply

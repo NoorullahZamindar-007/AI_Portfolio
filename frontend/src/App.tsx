@@ -312,7 +312,11 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // 'cv' / 'curriculum vitae' added for parity with the backend:
   // "Can I see your CV?" fell through to the generic reply even
   // though the Portfolio site has a Download CV button.
-  if (matchesAny(q, ['experience', 'resume', 'cv', 'curriculum vitae', 'work experience', 'work history', 'job', 'trainer', 'undp'])) {
+  // Work-history phrases mirror the backend: "Where have you
+  // worked?" / "Who have you worked for?" / "Where do you work
+  // now?" got the generic reply instead of the timeline. Phrases
+  // only, still no bare 'work'/'worked'.
+  if (matchesAny(q, ['experience', 'resume', 'cv', 'curriculum vitae', 'work experience', 'work history', 'employment history', 'work background', 'where have you worked', 'where did you work', 'where do you work', 'worked for', 'job', 'trainer', 'undp'])) {
     return {
       intent: 'resume',
       ai_text: "I have displayed Noorullah's professional timeline above, covering AI training, data science, system management, teaching, freelancing, and technical support roles."

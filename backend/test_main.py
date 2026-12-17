@@ -860,3 +860,23 @@ def test_hiring_and_availability_questions_route_to_contact():
     # must not be stolen by bare "hire"/"available"/"freelance".
     assert _intent("What is hiring?") == "general"
     assert _intent("Tell me about your freelance experience.") == "resume"
+
+
+def test_work_history_phrasings_route_to_resume():
+    # Work-history phrasings carried no resume keyword (bare "work"
+    # was deliberately removed so "How does it work?" stays general),
+    # so they fell through to the generic reply instead of showing
+    # the experience timeline.
+    for query in [
+        "Where have you worked?",
+        "Where did you work before?",
+        "Who have you worked for?",
+        "Where do you work now?",
+        "What is your work background?",
+        "Show me your employment history",
+    ]:
+        assert _intent(query) == "resume", query
+    # Phrase-scoped only: verb-"work" and hiring questions must not
+    # be stolen by the new phrases.
+    assert _intent("How does it work?") == "general"
+    assert _intent("Can I work with you?") == "contact"
