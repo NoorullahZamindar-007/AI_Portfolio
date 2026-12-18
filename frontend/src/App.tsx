@@ -478,7 +478,12 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // is safe here: project questions ("what is the name of the ...")
   // are caught by the projects branch first, and "your company" by
   // the ARK AI branch above. Keep in parity with the backend router.
-  if (matchesAny(q, ['about', 'yourself', 'who are you', 'noorullah', 'your name'])) {
+  // Role/profession/background phrases mirror the backend: "What do
+  // you do for a living?" / "What is your current role?" / "What is
+  // your background?" fell through to the generic reply. This branch
+  // sits after education/resume, so "educational background" and
+  // "work background" keep their earlier answers, like the backend.
+  if (matchesAny(q, ['about', 'yourself', 'who are you', 'noorullah', 'your name', 'what do you do for a living', 'what does he do for a living', 'your current role', 'his current role', 'your profession', 'his profession', 'your background', 'his background'])) {
     return {
       intent: 'me',
       ai_text: "You can see a quick summary of Noorullah's background above. Ask about his AI projects, teaching experience, automation work, or data science stack."

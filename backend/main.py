@@ -430,7 +430,13 @@ def get_local_response(query: str) -> ChatResponse:
     # is safe here: project questions ("what is the name of the ...")
     # are caught by the projects branch first, and "your company" by
     # the ARK AI branch above.
-    if _matches_any(q, ["about", "yourself", "who are you", "noorullah", "your name"]):
+    # "What do you do for a living?", "What is your current role?",
+    # "What is your profession?" and "What is your background?" are
+    # about-me questions, but carried none of the keywords below and
+    # fell through to the generic reply. Phrase forms only, and this
+    # branch sits after education/resume, so "educational
+    # background" and "work background" keep their earlier answers.
+    if _matches_any(q, ["about", "yourself", "who are you", "noorullah", "your name", "what do you do for a living", "what does he do for a living", "your current role", "his current role", "your profession", "his profession", "your background", "his background"]):
         return ChatResponse(intent="me", ai_text="You can see a quick summary of Noorullah's background above. Ask about his AI projects, teaching experience, automation work, or data science stack.")
 
     # A bare greeting used to fall through to the generic "I can help

@@ -932,3 +932,20 @@ def test_qualifications_questions_answer_with_education():
         response = get_local_response(query)
         assert response.intent == "general", query
         assert "Rana University" in response.ai_text, query
+
+
+def test_role_and_background_questions_route_to_me():
+    # About-me phrasings with no "about"/name keyword fell through
+    # to the generic reply instead of showing the profile card.
+    for query in [
+        "What do you do for a living?",
+        "What is your current role?",
+        "What is your profession?",
+        "What is your background?",
+    ]:
+        assert _intent(query) == "me", query
+    # Earlier branches keep their more specific background answers.
+    assert _intent("What is your work background?") == "resume"
+    assert "Rana University" in get_local_response(
+        "What is your educational background?"
+    ).ai_text
