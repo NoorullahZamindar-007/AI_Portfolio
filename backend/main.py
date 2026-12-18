@@ -313,6 +313,16 @@ def get_local_response(query: str) -> ChatResponse:
     if _matches_any(q, ["ark ai", "founder", "startup", "your company"]):
         return ChatResponse(intent="general", ai_text="ARK AI is Noorullah's AI-first technology company, founded in February 2023 and publicly launched in November 2026. Based in Los Angeles with a second branch in Kabul, it builds practical AI products such as document Q&A (Knowledge AI), dashboards, and automation workflows.")
 
+    # Questions about Knowledge AI, ARK AI's document Q&A product:
+    # the ARK AI reply above names it, but asking about it directly
+    # fell through to the generic reply ("What is Knowledge AI?") or
+    # the "me" card ("Tell me about Knowledge AI" contains "about").
+    # Checked before the "about" branch for that reason. Phrase only,
+    # no bare "knowledge": "What is knowledge?" is a general question.
+    # The reply states only what the knowledge base states about it.
+    if _matches_any(q, ["knowledge ai"]):
+        return ChatResponse(intent="general", ai_text="Knowledge AI is ARK AI's document Q&A product. ARK AI is Noorullah's AI-first technology company, founded in February 2023 and publicly launched in November 2026, based in Los Angeles with a second branch in Kabul.")
+
     # Questions about Noor Math Tiny v1.0: a small from-scratch
     # arithmetic model published on Hugging Face on 11 December 2026.
     # Checked before the "about" branch for the same reason as the

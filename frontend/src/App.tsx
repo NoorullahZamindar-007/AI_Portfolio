@@ -337,6 +337,17 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
+  // Questions about Knowledge AI, ARK AI's document Q&A product,
+  // mirroring the backend router: asking about it directly fell
+  // through to the generic reply, or the About Me card via "about".
+  // Phrase only, no bare "knowledge", like the backend.
+  if (matchesAny(q, ['knowledge ai'])) {
+    return {
+      intent: 'general',
+      ai_text: "Knowledge AI is ARK AI's document Q&A product. ARK AI is Noorullah's AI-first technology company, founded in February 2023 and publicly launched in November 2026, based in Los Angeles with a second branch in Kabul."
+    };
+  }
+
   // Questions about Noor Math Tiny v1.0: a small from-scratch
   // arithmetic model published on Hugging Face on 11 December 2026.
   // Checked before the "about" branch for the same reason as the

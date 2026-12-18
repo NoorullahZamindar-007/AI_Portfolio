@@ -904,3 +904,17 @@ def test_models_and_hugging_face_questions_answer_with_profile():
     assert "I can help you explore" in get_local_response(
         "What is Hugging Face?"
     ).ai_text
+
+
+def test_knowledge_ai_questions_answer_about_the_product():
+    # The ARK AI reply names Knowledge AI, but asking about it
+    # directly fell through to the generic reply, or the "me" card
+    # via "about" in "Tell me about Knowledge AI".
+    for query in ["What is Knowledge AI?", "Tell me about Knowledge AI"]:
+        response = get_local_response(query)
+        assert response.intent == "general", query
+        assert "document Q&A" in response.ai_text, query
+    # Phrase-scoped only: bare "knowledge" is a general question.
+    assert "I can help you explore" in get_local_response(
+        "What is knowledge?"
+    ).ai_text
