@@ -269,7 +269,11 @@ def get_local_response(query: str) -> ChatResponse:
     if _matches_any(q, ["where are you based", "where do you live", "where are you from", "your location"]):
         return ChatResponse(intent="general", ai_text="Noorullah is based in Kabul, Afghanistan.")
 
-    if _matches_any(q, ["education", "university", "study", "studied", "learn", "college", "school", "degree", "bachelor", "rana", "alagappa", "storai"]):
+    # "What are your qualifications?" and "What is your educational
+    # background?" carried none of the keywords below ("education"
+    # does not match inside "educational" under word boundaries), so
+    # they fell through to the generic reply instead of his degrees.
+    if _matches_any(q, ["education", "educational background", "academic background", "qualification", "university", "study", "studied", "learn", "college", "school", "degree", "bachelor", "rana", "alagappa", "storai"]):
         return ChatResponse(intent="general", ai_text="Noorullah studied Bachelor of Computer Science in Software Engineering at Rana University, Afghanistan. He is also pursuing a Bachelor of Business Administration at Alagappa University, India through an ICCR scholarship. He completed a Diploma in English Language at Storai Institute, Afghanistan, and high school at Abdul Qayum Wardak High School, Afghanistan.")
 
     # "deep learning", "data science", "computer vision", "neural"

@@ -918,3 +918,17 @@ def test_knowledge_ai_questions_answer_about_the_product():
     assert "I can help you explore" in get_local_response(
         "What is knowledge?"
     ).ai_text
+
+
+def test_qualifications_questions_answer_with_education():
+    # "What are your qualifications?" and "What is your educational
+    # background?" carried no education keyword ("education" does not
+    # match inside "educational"), so they got the generic reply.
+    for query in [
+        "What are your qualifications?",
+        "What is your educational background?",
+        "Tell me about your academic background",
+    ]:
+        response = get_local_response(query)
+        assert response.intent == "general", query
+        assert "Rana University" in response.ai_text, query

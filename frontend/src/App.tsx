@@ -282,7 +282,10 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
-  if (matchesAny(q, ['education', 'university', 'study', 'studied', 'learn', 'college', 'school', 'degree', 'bachelor', 'rana', 'alagappa', 'storai'])) {
+  // 'educational background' / 'academic background' / 'qualification'
+  // added for parity with the backend: "What are your qualifications?"
+  // fell through to the generic reply instead of his degrees.
+  if (matchesAny(q, ['education', 'educational background', 'academic background', 'qualification', 'university', 'study', 'studied', 'learn', 'college', 'school', 'degree', 'bachelor', 'rana', 'alagappa', 'storai'])) {
     return {
       intent: 'general',
       ai_text: "Noorullah studied Bachelor of Computer Science in Software Engineering at Rana University, Afghanistan. He is also pursuing a Bachelor of Business Administration at Alagappa University, India through an ICCR scholarship. He completed a Diploma in English Language at Storai Institute, Afghanistan, and high school at Abdul Qayum Wardak High School, Afghanistan."
