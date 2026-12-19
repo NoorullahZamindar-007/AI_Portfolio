@@ -949,3 +949,24 @@ def test_role_and_background_questions_route_to_me():
     assert "Rana University" in get_local_response(
         "What is your educational background?"
     ).ai_text
+
+
+def test_employer_name_questions_route_to_resume():
+    # Questions naming a past employer carried no resume keyword:
+    # "Tell me about Islamic Relief" hit the "me" branch on "about",
+    # "What did you do at AMHTC?" fell through to the generic reply,
+    # and "What did you do at Ghazi Amanullah Khan University?" hit
+    # the education branch on "university" and answered with his
+    # degrees instead of his lecturer role there.
+    for query in [
+        "Tell me about Islamic Relief",
+        "What did you do at Islamic Relief Afghanistan?",
+        "What did you do at AMHTC?",
+        "What did you do at Ghazi Amanullah Khan University?",
+        "Tell me about your time at IO Global",
+    ]:
+        assert _intent(query) == "resume", query
+    # Plain education questions must keep the education answer.
+    assert "Rana University" in get_local_response(
+        "Which university did you attend?"
+    ).ai_text

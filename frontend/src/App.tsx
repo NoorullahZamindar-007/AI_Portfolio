@@ -282,6 +282,19 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     };
   }
 
+  // Employer-name questions, mirroring the backend router: "Tell me
+  // about Islamic Relief" hit the About Me branch on "about", "What
+  // did you do at AMHTC?" fell through to the generic reply, and
+  // "What did you do at Ghazi Amanullah Khan University?" hit the
+  // education branch below on "university". Employer names belong on
+  // the experience timeline, checked before education like the backend.
+  if (matchesAny(q, ['islamic relief', 'amhtc', 'ghazi amanullah', 'io global'])) {
+    return {
+      intent: 'resume',
+      ai_text: "I have displayed Noorullah's professional timeline above, covering AI training, data science, system management, teaching, freelancing, and technical support roles."
+    };
+  }
+
   // 'educational background' / 'academic background' / 'qualification'
   // added for parity with the backend: "What are your qualifications?"
   // fell through to the generic reply instead of his degrees.

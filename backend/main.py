@@ -269,6 +269,17 @@ def get_local_response(query: str) -> ChatResponse:
     if _matches_any(q, ["where are you based", "where do you live", "where are you from", "your location"]):
         return ChatResponse(intent="general", ai_text="Noorullah is based in Kabul, Afghanistan.")
 
+    # Questions naming a past employer carried no resume keyword:
+    # "Tell me about Islamic Relief" hit the "me" branch on "about",
+    # "What did you do at AMHTC?" fell through to the generic reply,
+    # and "What did you do at Ghazi Amanullah Khan University?" hit
+    # the education branch below on "university" and answered with
+    # his degrees instead of his lecturer role there. Employer names
+    # belong on the experience timeline, so check them before the
+    # education branch. (UNDP is already a resume keyword below.)
+    if _matches_any(q, ["islamic relief", "amhtc", "ghazi amanullah", "io global"]):
+        return ChatResponse(intent="resume", ai_text="I have displayed Noorullah's professional journey above, covering AI training, data science, system management, teaching, freelancing, and technical support.")
+
     # "What are your qualifications?" and "What is your educational
     # background?" carried none of the keywords below ("education"
     # does not match inside "educational" under word boundaries), so
