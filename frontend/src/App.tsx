@@ -262,7 +262,13 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // you?" / "Are you open to work?" belong on the contact card
   // (wording below makes no availability claim). Phrases only, no
   // bare 'hire'/'available'/'freelance'.
-  if (matchesAny(q, ['contact', 'email', 'linkedin', 'github', 'phone number', 'whatsapp number', 'get in touch', 'reach you', 'reach him', 'hire you', 'hire him', 'hire noorullah', 'available for work', 'available for hire', 'available for freelance', 'available to work', 'open to work', 'open for work', 'open to freelance', 'work with you', 'work with him'])) {
+  // Pricing, services and start-date phrases mirror the backend
+  // too: "How much do you charge?", "What services do you offer?",
+  // "When can you start?" and "Are you open to remote work?" fell
+  // through to the generic reply. Phrase-scoped, no bare 'remote
+  // work', so remote-work experience questions keep routing to
+  // resume, like the backend.
+  if (matchesAny(q, ['contact', 'email', 'linkedin', 'github', 'phone number', 'whatsapp number', 'get in touch', 'reach you', 'reach him', 'hire you', 'hire him', 'hire noorullah', 'available for work', 'available for hire', 'available for freelance', 'available to work', 'open to work', 'open for work', 'open to freelance', 'work with you', 'work with him', 'how much do you charge', 'how much does he charge', 'your rates', 'his rates', 'your pricing', 'his pricing', 'services do you offer', 'services does he offer', 'your services', 'his services', 'your availability', 'his availability', 'when can you start', 'when can he start', 'open to remote work', 'available for remote work', 'work remotely'])) {
     // Same wording the backend's local fallback and the LLM system prompt use,
     // so offline replies don't drift between the frontend and backend copies.
     return {

@@ -970,3 +970,24 @@ def test_employer_name_questions_route_to_resume():
     assert "Rana University" in get_local_response(
         "Which university did you attend?"
     ).ai_text
+
+
+def test_pricing_services_and_start_date_questions_route_to_contact():
+    # Pricing, services and start-date phrasings carried no contact
+    # keyword, so they fell through to the generic reply instead of
+    # showing the contact card. The reply states no price and no
+    # availability claim.
+    for query in [
+        "How much do you charge?",
+        "What are your rates?",
+        "What services do you offer?",
+        "Tell me about your services",
+        "What is your availability?",
+        "When can you start?",
+        "Are you open to remote work?",
+        "Do you work remotely?",
+    ]:
+        assert _intent(query) == "contact", query
+    # Phrase-scoped only: experience questions must not be stolen.
+    assert _intent("Tell me about your remote work experience") == "resume"
+    assert _intent("Tell me about your freelance experience.") == "resume"

@@ -258,7 +258,15 @@ def get_local_response(query: str) -> ChatResponse:
     # Phrases only, no bare "hire"/"available"/"freelance": "What
     # is hiring?" is a general question, and "Tell me about your
     # freelance experience" must keep routing to resume.
-    if _matches_any(q, ["contact", "email", "linkedin", "github", "phone number", "whatsapp number", "get in touch", "reach you", "reach him", "hire you", "hire him", "hire noorullah", "available for work", "available for hire", "available for freelance", "available to work", "open to work", "open for work", "open to freelance", "work with you", "work with him"]):
+    # Pricing, services and start-date phrasings had the same gap:
+    # "How much do you charge?", "What services do you offer?",
+    # "What is your availability?", "When can you start?" and "Are
+    # you open to remote work?" all fell through to the generic
+    # reply. They belong on the contact card too; the reply wording
+    # states no price and no availability claim. Phrase-scoped, no
+    # bare "remote work": "Tell me about your remote work
+    # experience" must keep routing to resume.
+    if _matches_any(q, ["contact", "email", "linkedin", "github", "phone number", "whatsapp number", "get in touch", "reach you", "reach him", "hire you", "hire him", "hire noorullah", "available for work", "available for hire", "available for freelance", "available to work", "open to work", "open for work", "open to freelance", "work with you", "work with him", "how much do you charge", "how much does he charge", "your rates", "his rates", "your pricing", "his pricing", "services do you offer", "services does he offer", "your services", "his services", "your availability", "his availability", "when can you start", "when can he start", "open to remote work", "available for remote work", "work remotely"]):
         return ChatResponse(intent="contact", ai_text="You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?")
 
     # Location questions ("Where are you based?", "Where do you
