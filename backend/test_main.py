@@ -991,3 +991,25 @@ def test_pricing_services_and_start_date_questions_route_to_contact():
     # Phrase-scoped only: experience questions must not be stolen.
     assert _intent("Tell me about your remote work experience") == "resume"
     assert _intent("Tell me about your freelance experience.") == "resume"
+
+
+def test_expertise_and_tools_questions_route_to_skills():
+    # Visitors ask about the stack without naming a tool: "What is
+    # your expertise?", "What tools do you use most often?"
+    # (knowledge-base FAQ Q3), "What programming languages do you
+    # know?" and "What databases do you use?" carried no skills
+    # keyword and fell through to the generic reply.
+    for query in [
+        "What is your expertise?",
+        "What do you specialize in?",
+        "What are your strengths?",
+        "What tools do you use most often?",
+        "What programming languages do you know?",
+        "Which programming languages do you use?",
+        "What databases do you use?",
+    ]:
+        assert _intent(query) == "skills", query
+    # Phrase-scoped only: general questions must not be stolen.
+    assert "I can help you explore" in get_local_response(
+        "What is a database?"
+    ).ai_text

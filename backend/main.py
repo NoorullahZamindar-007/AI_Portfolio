@@ -306,7 +306,15 @@ def get_local_response(query: str) -> ChatResponse:
     # never mentioned the tool asked about, and "experience with Power
     # BI" hit the resume branch on the word "experience" instead.
     # No bare "make": it is an ordinary word, unlike the tool names.
-    if _matches_any(q, ["skill", "stack", "technology", "python", "machine learning", "deep learning", "data science", "computer vision", "neural", "nlp", "automation", "pytorch", "django", "yolo", "sql", "tensorflow", "keras", "scikit-learn", "sklearn", "flask", "power bi", "tableau", "rag", "llm", "n8n", "zapier", "opencv", "pandas", "numpy", "scipy", "matplotlib", "classification", "regression", "clustering", "forecasting", "ai agents", "webhook", "rest apis", "html", "css", "bootstrap", "tailwind", "mysql", "sqlite", "dashboard", "reporting", "git", "vs code", "anaconda", "colab"]):
+    # The same gap covered the natural ways visitors ask about the
+    # stack without naming a tool: "What is your expertise?", "What
+    # do you specialize in?", "What are your strengths?", "What
+    # tools do you use most often?" (knowledge-base FAQ Q3), "What
+    # programming languages do you know?" and "What databases do
+    # you use?" all fell through to the generic reply. Phrase forms
+    # only for tools/languages/databases, so "What is a database?"
+    # stays a general question.
+    if _matches_any(q, ["skill", "stack", "technology", "python", "machine learning", "deep learning", "data science", "computer vision", "neural", "nlp", "automation", "pytorch", "django", "yolo", "sql", "tensorflow", "keras", "scikit-learn", "sklearn", "flask", "power bi", "tableau", "rag", "llm", "n8n", "zapier", "opencv", "pandas", "numpy", "scipy", "matplotlib", "classification", "regression", "clustering", "forecasting", "ai agents", "webhook", "rest apis", "html", "css", "bootstrap", "tailwind", "mysql", "sqlite", "dashboard", "reporting", "git", "vs code", "anaconda", "colab", "your expertise", "his expertise", "specialize in", "specialise in", "your strengths", "his strengths", "tools do you use", "tools does he use", "programming languages do you", "programming languages does he", "databases do you use", "databases does he use"]):
         return ChatResponse(intent="skills", ai_text="Noorullah's core strengths include Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and tools like Zapier, Make, and n8n.")
 
     # Bare "work" used to sit in this list, so "How does it work?" (work

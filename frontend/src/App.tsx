@@ -321,7 +321,12 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // BI" hit the resume branch on the word "experience" instead.
   // No bare 'make': it is an ordinary word. Keep in parity with the
   // backend router.
-  if (matchesAny(q, ['skill', 'stack', 'technology', 'python', 'machine learning', 'deep learning', 'data science', 'computer vision', 'neural', 'nlp', 'automation', 'pytorch', 'django', 'yolo', 'sql', 'tensorflow', 'keras', 'scikit-learn', 'sklearn', 'flask', 'power bi', 'tableau', 'rag', 'llm', 'n8n', 'zapier', 'opencv', 'pandas', 'numpy', 'scipy', 'matplotlib', 'classification', 'regression', 'clustering', 'forecasting', 'ai agents', 'webhook', 'rest apis', 'html', 'css', 'bootstrap', 'tailwind', 'mysql', 'sqlite', 'dashboard', 'reporting', 'git', 'vs code', 'anaconda', 'colab'])) {
+  // Expertise/tools/languages/databases phrases mirror the backend:
+  // "What is your expertise?", "What tools do you use most often?",
+  // "What programming languages do you know?" and "What databases
+  // do you use?" fell through to the generic reply. Phrase forms
+  // only, so "What is a database?" stays a general question.
+  if (matchesAny(q, ['skill', 'stack', 'technology', 'python', 'machine learning', 'deep learning', 'data science', 'computer vision', 'neural', 'nlp', 'automation', 'pytorch', 'django', 'yolo', 'sql', 'tensorflow', 'keras', 'scikit-learn', 'sklearn', 'flask', 'power bi', 'tableau', 'rag', 'llm', 'n8n', 'zapier', 'opencv', 'pandas', 'numpy', 'scipy', 'matplotlib', 'classification', 'regression', 'clustering', 'forecasting', 'ai agents', 'webhook', 'rest apis', 'html', 'css', 'bootstrap', 'tailwind', 'mysql', 'sqlite', 'dashboard', 'reporting', 'git', 'vs code', 'anaconda', 'colab', 'your expertise', 'his expertise', 'specialize in', 'specialise in', 'your strengths', 'his strengths', 'tools do you use', 'tools does he use', 'programming languages do you', 'programming languages does he', 'databases do you use', 'databases does he use'])) {
     return {
       intent: 'skills',
       ai_text: "Noorullah's core strengths are Python, data science, machine learning, deep learning, computer vision, PyTorch, YOLO object detection, AI automation, Flask, Django, SQL, dashboards, and workflow tools like Zapier, Make, and n8n."
