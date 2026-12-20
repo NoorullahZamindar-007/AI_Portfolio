@@ -10,6 +10,13 @@ export function useTypewriterPlaceholder(
   const [index, setIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [showCursor, setShowCursor] = useState(true);
+  // Respect prefers-reduced-motion, like FluidCursor already does:
+  // the placeholder otherwise types, deletes and blinks forever.
+  // Reduced-motion visitors get the first prompt as a static
+  // placeholder instead.
+  const [prefersReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   // Store strings in a ref so changes to the array reference don't reset the typing timer
   const stringsRef = useRef(strings);
@@ -20,7 +27,7 @@ export function useTypewriterPlaceholder(
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const currentStrings = stringsRef.current;
-    if (currentStrings.length === 0) return;
+    if (prefersReducedMotion || currentStrings.length === 0) return;
 
     const currentFullText = currentStrings[index % currentStrings.length];
 
@@ -54,15 +61,20 @@ export function useTypewriterPlaceholder(
     }
 
     return () => clearTimeout(timer);
-  }, [text, isDeleting, index, typingSpeed, deletingSpeed, delayBetween]);
+  }, [text, isDeleting, index, typingSpeed, deletingSpeed, delayBetween, prefersReducedMotion]);
 
   // Blinking animation for the cursor
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const cursorInterval = setInterval(() => {
       setShowCursor((prev) => !prev);
     }, 550);
     return () => clearInterval(cursorInterval);
-  }, []);
+  }, [prefersReducedMotion]);
+
+  if (prefersReducedMotion) {
+    return strings[0] ?? '';
+  }
 
   return text + (showCursor ? '|' : ' ');
 }

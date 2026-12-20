@@ -143,6 +143,14 @@ interface StreamingTextProps {
 
 function StreamingText({ text, speed = 8, renderText }: StreamingTextProps) {
   const [displayedText, setDisplayedText] = useState('');
+  // Respect prefers-reduced-motion, like FluidCursor already does:
+  // at 8ms per character a long answer (the backend caps replies at
+  // 4000 characters) takes ~32 seconds to finish streaming, so a
+  // visitor who asked the OS for reduced motion got the slowest,
+  // most animated reading experience instead of the full text at once.
+  const [prefersReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   // Restart the typing animation when the text changes, with the same
   // render-time adjustment as ProjectImage above: resetting in the
@@ -154,7 +162,7 @@ function StreamingText({ text, speed = 8, renderText }: StreamingTextProps) {
   }
 
   useEffect(() => {
-    if (!text) return;
+    if (!text || prefersReducedMotion) return;
 
     let currentIndex = 0;
     const interval = setInterval(() => {
@@ -166,7 +174,11 @@ function StreamingText({ text, speed = 8, renderText }: StreamingTextProps) {
     }, speed);
 
     return () => clearInterval(interval);
-  }, [text, speed]);
+  }, [text, speed, prefersReducedMotion]);
+
+  if (prefersReducedMotion) {
+    return <>{renderText(text)}</>;
+  }
 
   return <>{renderText(displayedText)}</>;
 }
