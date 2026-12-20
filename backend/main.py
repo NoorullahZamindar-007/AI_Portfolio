@@ -22,7 +22,23 @@ app = FastAPI(title="AI Portfolio Brain")
 # deployed frontend origin(s); otherwise requests work without credentials.
 # NOTE: allow_credentials=True is silently ignored by browsers when
 # allow_origins=["*"], so credentials are only enabled for explicit origins.
-FRONTEND_URLS = [url.strip() for url in os.getenv("FRONTEND_URL", "").split(",") if url.strip()]
+
+def _parse_frontend_urls(raw: str) -> list[str]:
+    # Strip trailing slashes: an Origin header never carries one
+    # ("https://example.com", not "https://example.com/"), so a
+    # FRONTEND_URL copied from the browser address bar with its
+    # trailing slash never matched and every preflight failed,
+    # silently dropping the chat to the offline fallback. Dedupe
+    # after normalising, preserving the configured order.
+    urls: list[str] = []
+    for url in raw.split(","):
+        url = url.strip().rstrip("/")
+        if url and url not in urls:
+            urls.append(url)
+    return urls
+
+
+FRONTEND_URLS = _parse_frontend_urls(os.getenv("FRONTEND_URL", ""))
 app.add_middleware(
     CORSMiddleware,
     allow_origins=FRONTEND_URLS or ["*"],

@@ -29,6 +29,26 @@ def test_health_endpoint_reports_status_and_llm_flag():
     assert isinstance(data["llm_configured"], bool)
 
 
+def test_frontend_url_trailing_slashes_are_normalised_for_cors():
+    # An Origin header never carries a trailing slash, so a
+    # FRONTEND_URL copied from the browser address bar
+    # ("https://example.com/") never matched and every CORS
+    # preflight failed, silently dropping the chat to the offline
+    # fallback. The parser strips trailing slashes, ignores blank
+    # entries, and dedupes origins that normalise to the same value.
+    parse = backend_main._parse_frontend_urls
+    assert parse("https://example.com/") == ["https://example.com"]
+    assert parse("https://example.com/, http://localhost:5173/") == [
+        "https://example.com",
+        "http://localhost:5173",
+    ]
+    assert parse("https://example.com, https://example.com/") == [
+        "https://example.com"
+    ]
+    assert parse("") == []
+    assert parse(" , ,") == []
+
+
 def _intent(query: str) -> str:
     return get_local_response(query).intent
 
