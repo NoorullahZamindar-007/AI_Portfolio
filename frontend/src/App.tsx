@@ -672,7 +672,12 @@ export default function App() {
       // the request body in a long session.
       const trimmedHistory = historyPayload.slice(-30);
 
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      // Strip trailing slashes: a VITE_API_URL copied from the browser
+      // address bar ("https://backend.example.com/") made the fetch
+      // below POST to "//api/chat", which the backend 404s -- every
+      // question silently fell back to the local router. Same fix as
+      // FRONTEND_URL on the backend.
+      const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
       // Abort a wedged backend instead of leaving the chat spinning forever;
       // the catch block below falls back to a local reply on timeout.
       const responsePromise = fetch(`${apiUrl}/api/chat`, {
