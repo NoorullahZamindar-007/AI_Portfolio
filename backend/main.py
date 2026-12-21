@@ -185,7 +185,7 @@ Rules:
   Example `ai_text` for "resume": "I have displayed Noorullah's professional journey above, covering AI training, data science, system management, teaching, freelancing, and technical support. Which experience would you like to know more about?"
 - If the user asks about education, university, college, school, degree, study, or where Noorullah learned, set intent to "general" and answer with his education details from the Knowledge Base.
 - If the user asks about skills, set intent to "skills".
-- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor PSD, Noor Math Tiny, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-15). Noor PSD is still in progress and has no published results or Hugging Face link — say so rather than inventing them.
+- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor PSD, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-18). Noor PSD is still in progress and has no published results or Hugging Face link — say so rather than inventing them.
 - If the user wants to contact him, set intent to "contact".
   CRITICAL FOR "contact" INTENT: You MUST set the `ai_text` to EXACTLY: "You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?"
 - For anything else (like follow-up questions about his journey, philosophy, etc.), set intent to "general".
@@ -370,6 +370,21 @@ def get_local_response(query: str) -> ChatResponse:
     if _matches_any(q, ["knowledge ai"]):
         return ChatResponse(intent="general", ai_text="Knowledge AI is ARK AI's document Q&A product. ARK AI is Noorullah's AI-first technology company, founded in February 2023 and publicly launched in November 2026, based in Los Angeles with a second branch in Kabul.")
 
+    # Questions about the three models published 19-20 December 2026
+    # (Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny): none
+    # had a branch, so "Tell me about Noor Fashion Vision" hit the
+    # "me" card on "about" and "What is Noor Code Tiny?" fell through
+    # to the generic reply. Checked before the "about" branch like
+    # the other models. No bare "fashion"/"digit"/"code": those are
+    # ordinary words ("What is code?" is a general question) — only
+    # the model names route here.
+    if _matches_any(q, ["noor fashion"]):
+        return ChatResponse(intent="general", ai_text="Noor Fashion Vision v1.0 is a small vision model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027) — 870,122 parameters, accuracy 0.9469. It was published on Hugging Face on 19 December 2026: https://huggingface.co/Noor-Khan/noor-fashion-vision-v1.0")
+    if _matches_any(q, ["noor digit"]):
+        return ChatResponse(intent="general", ai_text="Noor Digit Vision v1.0 is a small vision model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027) — 323,890 parameters, accuracy 0.9963. It was published on Hugging Face on 19 December 2026: https://huggingface.co/Noor-Khan/noor-digit-vision-v1.0")
+    if _matches_any(q, ["noor code"]):
+        return ChatResponse(intent="general", ai_text="Noor Code Tiny v1.0 is a small code model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027) — 14,469,120 parameters, validation loss 0.7323 (perplexity 2.0798). It was published on Hugging Face on 20 December 2026: https://huggingface.co/Noor-Khan/noor-code-tiny-v1.0")
+
     # Questions about Noor Math Tiny v1.0: a small from-scratch
     # arithmetic model published on Hugging Face on 11 December 2026.
     # Checked before the "about" branch for the same reason as the
@@ -466,7 +481,7 @@ def get_local_response(query: str) -> ChatResponse:
     # the Noor Nano facts. Phrase-scoped only: "What is Hugging
     # Face?" is a general question, not one about his profile.
     if _matches_any(q, ["your models", "models have you", "models did you", "hugging face profile", "your hugging face"]):
-        return ChatResponse(intent="general", ai_text="Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium and Noor Math Tiny v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details.")
+        return ChatResponse(intent="general", ai_text="Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision and Noor Code Tiny v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details.")
 
     # "What is your name?" used to fall through to the generic reply
     # even though it is an about-me question. "your name" as a phrase

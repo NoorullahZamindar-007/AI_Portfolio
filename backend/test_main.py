@@ -364,6 +364,41 @@ def test_knowledge_base_mentions_noor_math_tiny():
     assert "published on Hugging Face on 11 December 2026" in prompt
 
 
+def test_december_models_route_to_general_not_me():
+    # Noor Fashion Vision and Noor Digit Vision (published 19 Dec
+    # 2026) and Noor Code Tiny (20 Dec 2026) had no router branch:
+    # "tell me about ..." hit the "me" card on "about" and a plain
+    # "what is ...?" fell through to the generic reply. Bare
+    # "fashion"/"digit"/"code" are ordinary words and must stay
+    # generic.
+    for query, slug, metric in [
+        ("What is Noor Fashion Vision?", "noor-fashion-vision-v1.0", "0.9469"),
+        ("Tell me about Noor Digit Vision", "noor-digit-vision-v1.0", "0.9963"),
+        ("What is Noor Code Tiny?", "noor-code-tiny-v1.0", "2.0798"),
+    ]:
+        reply = get_local_response(query)
+        assert reply.intent == "general"
+        assert slug in reply.ai_text
+        assert metric in reply.ai_text
+    for query in ["What is fashion?", "What is a digit?", "What is code?"]:
+        assert get_local_response(query).ai_text.startswith(
+            "I can help you explore"
+        )
+
+
+def test_knowledge_base_mentions_december_models():
+    # The LLM path answers from the knowledge base, so the three
+    # December models' facts must be in the rendered system prompt.
+    prompt = backend_main.get_system_prompt()
+    for name, metric in [
+        ("Noor Fashion Vision", "0.9469"),
+        ("Noor Digit Vision", "0.9963"),
+        ("Noor Code Tiny", "2.0798"),
+    ]:
+        assert name in prompt
+        assert metric in prompt
+
+
 def test_bare_psd_does_not_route_to_noor_psd():
     # Bare "psd" is also a Photoshop file format: "What is a PSD
     # file?" is a general question, not one about Noor PSD — only the
