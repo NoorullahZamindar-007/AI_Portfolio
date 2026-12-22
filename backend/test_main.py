@@ -399,6 +399,31 @@ def test_knowledge_base_mentions_december_models():
         assert metric in prompt
 
 
+def test_noor_emotion_tiny_routes_to_general_not_projects():
+    # Noor Emotion Tiny v1.0 (published 21 Dec 2026) had no router
+    # branch, and bare "emotion" in the projects branch (there for
+    # the Facial Emotion Recognition System) claimed its name, so
+    # both phrasings showed the projects carousel. Bare "emotion"
+    # and the facial-recognition project must stay on projects.
+    for query in ["What is Noor Emotion Tiny?", "Tell me about Noor Emotion Tiny"]:
+        reply = get_local_response(query)
+        assert reply.intent == "general"
+        assert "noor-emotion-tiny-v1.0" in reply.ai_text
+        assert "0.6512" in reply.ai_text
+        assert "0.5972" in reply.ai_text
+    assert _intent("What is the Facial Emotion Recognition System?") == "projects"
+    assert _intent("Tell me about emotion recognition") == "projects"
+
+
+def test_knowledge_base_mentions_noor_emotion_tiny():
+    # The LLM path answers from the knowledge base, so Noor Emotion
+    # Tiny's facts must be in the rendered system prompt.
+    prompt = backend_main.get_system_prompt()
+    assert "Noor Emotion Tiny" in prompt
+    assert "0.6512" in prompt
+    assert "Published on Hugging Face on 21 December 2026" in prompt
+
+
 def test_bare_psd_does_not_route_to_noor_psd():
     # Bare "psd" is also a Photoshop file format: "What is a PSD
     # file?" is a general question, not one about Noor PSD — only the

@@ -185,7 +185,7 @@ Rules:
   Example `ai_text` for "resume": "I have displayed Noorullah's professional journey above, covering AI training, data science, system management, teaching, freelancing, and technical support. Which experience would you like to know more about?"
 - If the user asks about education, university, college, school, degree, study, or where Noorullah learned, set intent to "general" and answer with his education details from the Knowledge Base.
 - If the user asks about skills, set intent to "skills".
-- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor PSD, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-18). Noor PSD is still in progress and has no published results or Hugging Face link — say so rather than inventing them.
+- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor PSD, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, Noor Emotion Tiny, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-19). Noor PSD is still in progress and has no published results or Hugging Face link — say so rather than inventing them.
 - If the user wants to contact him, set intent to "contact".
   CRITICAL FOR "contact" INTENT: You MUST set the `ai_text` to EXACTLY: "You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?"
 - For anything else (like follow-up questions about his journey, philosophy, etc.), set intent to "general".
@@ -248,6 +248,15 @@ def get_local_response(query: str) -> ChatResponse:
     # here for the same reason: "Tell me about the traffic sign
     # classifier" contains "about", so without them it fell through to
     # the "me" branch instead of projects.
+    # Noor Emotion Tiny v1.0 (published 21 December 2026) must be
+    # checked before the projects branch: bare "emotion" there is
+    # for the Facial Emotion Recognition System, so "What is Noor
+    # Emotion Tiny?" showed the projects carousel instead of the
+    # model facts. Only the model name routes here; bare "emotion"
+    # still belongs to the facial-recognition project below.
+    if _matches_any(q, ["noor emotion"]):
+        return ChatResponse(intent="general", ai_text="Noor Emotion Tiny v1.0 is a small emotion-classification model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027) — 6,249,735 parameters, trained on GoEmotions with 7 labels, test accuracy 0.6512, macro-F1 0.5972. It was published on Hugging Face on 21 December 2026: https://huggingface.co/Noor-Khan/noor-emotion-tiny-v1.0")
+
     if _matches_any(q, ["project", "portfolio", "emotion", "email agent", "auto-responder", "responder", "bot", "chatbot", "invoice", "reservation", "pos", "traffic sign", "sign classifier", "sign classification", "social media auto-post", "auto-post generator", "social media generator"]):
         return ChatResponse(intent="projects", ai_text="I have displayed Noorullah's projects above, including AI automation, machine learning, chatbot, OCR, web application, and POS analytics work.")
 
@@ -481,7 +490,7 @@ def get_local_response(query: str) -> ChatResponse:
     # the Noor Nano facts. Phrase-scoped only: "What is Hugging
     # Face?" is a general question, not one about his profile.
     if _matches_any(q, ["your models", "models have you", "models did you", "hugging face profile", "your hugging face"]):
-        return ChatResponse(intent="general", ai_text="Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision and Noor Code Tiny v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details.")
+        return ChatResponse(intent="general", ai_text="Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny and Noor Emotion Tiny v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details.")
 
     # "What is your name?" used to fall through to the generic reply
     # even though it is an about-me question. "your name" as a phrase
