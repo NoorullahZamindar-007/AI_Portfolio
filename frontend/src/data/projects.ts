@@ -200,5 +200,63 @@ export const projectsData: Project[] = [
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []
+  },
+  // The four models published 19-21 December 2026 had chat answers
+  // and knowledge-base entries but no carousel card, so "show me
+  // your projects" stopped at Noor Math Tiny. Their thumbnails
+  // follow the same Portfolio-site SVG pattern as the cards above;
+  // until an SVG exists there, ProjectImage shows its initials
+  // placeholder instead of a broken image.
+  {
+    id: "15",
+    category: "Computer Vision",
+    title: "Noor Fashion Vision v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-fashion-vision.svg",
+    description: "A residual CNN built from scratch on Fashion-MNIST (870,122 parameters) as part of his 90-day model program — published on Hugging Face on 19 December 2026, with test accuracy 0.9469 and macro-F1 0.9467.",
+    technologies: ["Python", "PyTorch", "Fashion-MNIST", "Residual CNN", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-fashion-vision-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
+  },
+  {
+    id: "16",
+    category: "Computer Vision",
+    title: "Noor Digit Vision v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-digit-vision.svg",
+    description: "A residual CNN built from scratch on MNIST (323,890 parameters) as part of his 90-day model program — published on Hugging Face on 19 December 2026, with test accuracy 0.9963 and macro-F1 0.9962.",
+    technologies: ["Python", "PyTorch", "MNIST", "Residual CNN", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-digit-vision-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
+  },
+  {
+    id: "17",
+    category: "Code Model",
+    title: "Noor Code Tiny v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-code-tiny.svg",
+    description: "A character-level Transformer built from scratch on the Python standard library (14,469,120 parameters) as part of his 90-day model program — published on Hugging Face on 20 December 2026, with validation loss 0.7323 (perplexity 2.0798).",
+    technologies: ["Python", "PyTorch", "Transformer", "Character-Level", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-code-tiny-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
+  },
+  {
+    id: "18",
+    category: "NLP Model",
+    title: "Noor Emotion Tiny v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-emotion-tiny.svg",
+    description: "A Transformer encoder built from scratch on GoEmotions with 7 labels (6,249,735 parameters) as part of his 90-day model program — published on Hugging Face on 21 December 2026, with test accuracy 0.6512 and macro-F1 0.5972.",
+    technologies: ["Python", "PyTorch", "GoEmotions", "Transformer Encoder", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-emotion-tiny-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
   }
 ];
