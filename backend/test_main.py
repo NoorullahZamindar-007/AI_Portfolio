@@ -415,6 +415,24 @@ def test_noor_emotion_tiny_routes_to_general_not_projects():
     assert _intent("Tell me about emotion recognition") == "projects"
 
 
+def test_latest_model_question_names_noor_emotion_tiny():
+    # "What is your latest model?" fell through to the generic
+    # reply: "your model" (singular, in the Noor Nano branch) does
+    # not match across "latest". As of 23 Dec 2026 the most recent
+    # publication is Noor Emotion Tiny v1.0 (21 Dec). "Latest
+    # project" must stay on the projects carousel.
+    for query in [
+        "What is your latest model?",
+        "Tell me about your newest model",
+        "What is his most recent model?",
+    ]:
+        reply = get_local_response(query)
+        assert reply.intent == "general"
+        assert "noor-emotion-tiny-v1.0" in reply.ai_text
+        assert "0.6512" in reply.ai_text
+    assert _intent("What is your latest project?") == "projects"
+
+
 def test_knowledge_base_mentions_noor_emotion_tiny():
     # The LLM path answers from the knowledge base, so Noor Emotion
     # Tiny's facts must be in the rendered system prompt.

@@ -480,6 +480,16 @@ def get_local_response(query: str) -> ChatResponse:
     if _matches_any(q, ["noor nano", "tiny stories", "own model", "your model", "model program"]):
         return ChatResponse(intent="general", ai_text="Noor Nano v1.0 is the first project in Noorullah's 90-day model program (24 November 2026 – 22 February 2027): a ~10-million-parameter causal language model built from scratch on TinyStories (10,492,416 parameters). It was trained and evaluated locally on his own hardware (RTX 4060) and published on Hugging Face: https://huggingface.co/Noor-Khan/noor-nano-v1.0 — final validation loss 2.3894 (perplexity 10.91), test loss 2.3431 (perplexity 10.41).")
 
+    # "What is your latest model?" fell through to the generic
+    # reply: "your model" (singular, in the Noor Nano branch above)
+    # does not match across "latest", and no branch named the most
+    # recent publication. As of 23 December 2026 that is Noor
+    # Emotion Tiny v1.0 (21 December); update this branch when a
+    # newer model is published. Phrase-scoped to "model" so "What
+    # is your latest project?" still routes to projects above.
+    if _matches_any(q, ["latest model", "newest model", "most recent model"]):
+        return ChatResponse(intent="general", ai_text="Noorullah's most recently published model is Noor Emotion Tiny v1.0, a small emotion-classification model built from scratch as part of his 90-day model program (24 November 2026 – 22 February 2027) — 6,249,735 parameters, trained on GoEmotions with 7 labels, test accuracy 0.6512, macro-F1 0.5972. It was published on Hugging Face on 21 December 2026: https://huggingface.co/Noor-Khan/noor-emotion-tiny-v1.0")
+
     # Questions about his models as a whole, or his Hugging Face
     # profile, fell through to the generic reply: only individual
     # model names and "your model" (singular) routed anywhere, so
