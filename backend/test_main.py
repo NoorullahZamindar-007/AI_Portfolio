@@ -706,6 +706,29 @@ def test_rate_limit_is_per_visitor_behind_cloudflare(monkeypatch):
     assert other_visitor == 200
 
 
+def test_blank_cf_connecting_ip_falls_back_to_socket_address():
+    # A whitespace-only CF-Connecting-IP header is truthy, so checking
+    # it before stripping returned "" and keyed every such visitor
+    # into one shared empty-string rate-limit bucket. It must fall
+    # back to the socket address, like a missing header does; a real
+    # padded address still strips to itself.
+    from starlette.requests import Request
+
+    def request_with(header_value):
+        return Request(
+            {
+                "type": "http",
+                "method": "POST",
+                "path": "/api/chat",
+                "headers": [(b"cf-connecting-ip", header_value)],
+                "client": ("198.51.100.7", 1234),
+            }
+        )
+
+    assert backend_main._client_ip(request_with(b"   ")) == "198.51.100.7"
+    assert backend_main._client_ip(request_with(b" 203.0.113.9 ")) == "203.0.113.9"
+
+
 def test_spoofed_x_forwarded_for_does_not_create_a_new_budget(monkeypatch):
     # Render appends to whatever X-Forwarded-For the client sent, so
     # its leftmost entry is client-forgeable: rotating it must not mint

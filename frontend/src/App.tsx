@@ -629,8 +629,16 @@ export default function App() {
     }
 
     const normalizedQuery = query.toLowerCase().trim();
-    const isDarkOrder = normalizedQuery.includes('dark mode') || normalizedQuery.includes('enable dark') || normalizedQuery.includes('turn on dark') || normalizedQuery.includes('go dark');
-    const isLightOrder = normalizedQuery.includes('light mode') || normalizedQuery.includes('enable light') || normalizedQuery.includes('turn on light') || normalizedQuery.includes('go light');
+    // Only an actual theme command switches the theme: a substring match
+    // also fired on questions that merely mention it ("What is dark
+    // mode?", "How do I enable dark mode in VS Code?"), replying "Sure!
+    // I have switched…" instead of answering. Anchor the whole query to
+    // an imperative phrasing (or the bare "dark mode" / "light mode"
+    // command) so questions fall through to the chat.
+    const themeOrderMatch = normalizedQuery.match(/^(?:please\s+)?(?:(?:turn on|enable|switch to|go|activate)\s+(dark|light)(?:\s+mode)?|(dark|light)\s+mode|turn\s+(dark|light)(?:\s+mode)?\s+on)(?:\s+please)?[.!]?$/);
+    const orderedTheme = themeOrderMatch ? (themeOrderMatch[1] ?? themeOrderMatch[2] ?? themeOrderMatch[3]) : null;
+    const isDarkOrder = orderedTheme === 'dark';
+    const isLightOrder = orderedTheme === 'light';
 
     if (isDarkOrder || isLightOrder) {
       setIsTyping(true);
