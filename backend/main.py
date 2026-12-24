@@ -64,9 +64,13 @@ def _client_ip(request: Request) -> str:
     # is client-forgeable and would let anyone mint a fresh budget per
     # request. Without the header (local runs, direct access) fall back
     # to the socket address.
-    connecting_ip = request.headers.get("cf-connecting-ip")
+    # Strip before the truthiness check: a whitespace-only header is
+    # truthy but strips to "", which would key every such visitor into
+    # one shared empty-string bucket — the exact failure the
+    # Cloudflare key exists to prevent.
+    connecting_ip = (request.headers.get("cf-connecting-ip") or "").strip()
     if connecting_ip:
-        return connecting_ip.strip()
+        return connecting_ip
     return get_remote_address(request)
 
 
