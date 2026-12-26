@@ -258,5 +258,23 @@ export const projectsData: Project[] = [
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []
+  },
+  // Noor News Small v1.0 (published 24 December 2026) got chat
+  // answers and a knowledge-base entry on 25 December but no
+  // carousel card, so "show me your projects" still stopped at
+  // Noor Emotion Tiny. Its thumbnail is the Portfolio-site SVG
+  // published alongside the model, same pattern as the cards above.
+  {
+    id: "19",
+    category: "NLP Model",
+    title: "Noor News Small v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-news-small.svg",
+    description: "A small news-classification model built from scratch on HuffPost news with 42 categories (27,988,394 parameters) as part of his 90-day model program — published on Hugging Face on 24 December 2026, with test accuracy 0.6255 and macro-F1 0.5200.",
+    technologies: ["HuffPost", "News Classification", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-news-small-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
   }
 ];
