@@ -415,11 +415,11 @@ def test_noor_emotion_tiny_routes_to_general_not_projects():
     assert _intent("Tell me about emotion recognition") == "projects"
 
 
-def test_latest_model_question_names_noor_news_small():
+def test_latest_model_question_names_noor_sentiment_small():
     # "What is your latest model?" fell through to the generic
     # reply: "your model" (singular, in the Noor Nano branch) does
-    # not match across "latest". As of 25 Dec 2026 the most recent
-    # publication is Noor News Small v1.0 (24 Dec). "Latest
+    # not match across "latest". As of 27 Dec 2026 the most recent
+    # publication is Noor Sentiment Small v1.0 (26 Dec). "Latest
     # project" must stay on the projects carousel.
     for query in [
         "What is your latest model?",
@@ -428,8 +428,8 @@ def test_latest_model_question_names_noor_news_small():
     ]:
         reply = get_local_response(query)
         assert reply.intent == "general"
-        assert "noor-news-small-v1.0" in reply.ai_text
-        assert "0.6255" in reply.ai_text
+        assert "noor-sentiment-small-v1.0" in reply.ai_text
+        assert "0.913" in reply.ai_text
     assert _intent("What is your latest project?") == "projects"
 
 
@@ -446,6 +446,31 @@ def test_noor_news_small_routes_to_general_not_me_or_generic():
         assert "0.5200" in reply.ai_text
     reply = get_local_response("What is the news today?")
     assert "noor-news-small" not in reply.ai_text
+
+
+def test_noor_sentiment_small_routes_to_general_not_me_or_generic():
+    # Noor Sentiment Small v1.0 (published 26 Dec 2026) had no
+    # router branch: "What is Noor Sentiment Small?" fell through
+    # to the generic reply and "Tell me about Noor Sentiment Small"
+    # hit the "me" branch on "about". Bare "sentiment" must stay a
+    # general question.
+    for query in ["What is Noor Sentiment Small?", "Tell me about Noor Sentiment Small v1.0"]:
+        reply = get_local_response(query)
+        assert reply.intent == "general"
+        assert "noor-sentiment-small-v1.0" in reply.ai_text
+        assert "37,446,658" in reply.ai_text
+        assert "0.913" in reply.ai_text
+    reply = get_local_response("What is sentiment analysis?")
+    assert "noor-sentiment-small" not in reply.ai_text
+
+
+def test_knowledge_base_mentions_noor_sentiment_small():
+    # The LLM path answers from the knowledge base, so Noor
+    # Sentiment Small's facts must be in the rendered system prompt.
+    prompt = backend_main.get_system_prompt()
+    assert "Noor Sentiment Small" in prompt
+    assert "0.913" in prompt
+    assert "Published on Hugging Face on 26 December 2026" in prompt
 
 
 def test_knowledge_base_mentions_noor_news_small():
