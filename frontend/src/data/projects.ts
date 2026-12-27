@@ -276,5 +276,24 @@ export const projectsData: Project[] = [
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []
+  },
+  // Noor Sentiment Small v1.0 (published 26 December 2026) had no
+  // carousel card, so "show me your projects" still stopped at
+  // Noor News Small. Its thumbnail follows the same Portfolio-site
+  // SVG pattern as the cards above; until an SVG exists there,
+  // ProjectImage shows its initials placeholder instead of a
+  // broken image.
+  {
+    id: "20",
+    category: "NLP Model",
+    title: "Noor Sentiment Small v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-sentiment-small.svg",
+    description: "A small sentiment-classification model built from scratch on Amazon Polarity (37,446,658 parameters) as part of his 90-day model program — published on Hugging Face on 26 December 2026, with test accuracy 0.913 and macro-F1 0.913.",
+    technologies: ["Amazon Polarity", "Sentiment Classification", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-sentiment-small-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
   }
 ];
