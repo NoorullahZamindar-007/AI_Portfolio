@@ -1324,13 +1324,17 @@ function MagnifyingItem({ children, mouseX }: { children: React.ReactNode, mouse
 // ref to the dialog element; Tab wraps from last to first (and back with
 // Shift+Tab), and focus moves to the dialog's first control on open so
 // the trap is active from the start. The Portfolio lightbox already
-// traps focus this way.
+// traps focus this way. On close, focus returns to the element that
+// opened the dialog (the info button, a project card): without that,
+// the focused control unmounts with the modal and keyboard users are
+// dropped back at the top of the page, losing their place.
 function useFocusTrap(active: boolean) {
   const ref = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!active) return;
     const el = ref.current;
     if (!el) return;
+    const previouslyFocused = document.activeElement;
     const selector = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
     const focusables = () => Array.from(el.querySelectorAll<HTMLElement>(selector));
     const first = focusables()[0];
@@ -1353,7 +1357,15 @@ function useFocusTrap(active: boolean) {
       }
     };
     el.addEventListener('keydown', onKeyDown);
-    return () => el.removeEventListener('keydown', onKeyDown);
+    return () => {
+      el.removeEventListener('keydown', onKeyDown);
+      // The opener may itself have unmounted while the dialog was
+      // open (e.g. the view changed underneath it); only restore
+      // focus to an element still in the document.
+      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+        previouslyFocused.focus();
+      }
+    };
   }, [active]);
   return ref;
 }
