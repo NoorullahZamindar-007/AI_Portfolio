@@ -295,5 +295,25 @@ export const projectsData: Project[] = [
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []
+  },
+  // Noor Code Review Tiny v1.0 (published 28 December 2026) had no
+  // carousel card, so "show me your projects" still stopped at
+  // Noor Sentiment Small. Its thumbnail follows the same
+  // Portfolio-site SVG pattern as the cards above; until an SVG
+  // exists there, ProjectImage shows its initials placeholder
+  // instead of a broken image. The 1.0 scores are on synthetic
+  // data only, and the description says so.
+  {
+    id: "21",
+    category: "Code Model",
+    title: "Noor Code Review Tiny v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-code-review-tiny.svg",
+    description: "A small code-review model built from scratch on original synthetic CC0 data (2,598,150 parameters) as part of his 90-day model program — published on Hugging Face on 28 December 2026, with test accuracy 1.0 and macro-F1 1.0 on that synthetic data only, not a production result.",
+    technologies: ["Code Review", "Synthetic CC0 Data", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-code-review-tiny-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
   }
 ];

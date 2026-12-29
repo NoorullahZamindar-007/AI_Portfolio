@@ -272,6 +272,16 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
     return { intent: 'general', ai_text: "Noor Sentiment Small v1.0 is a small sentiment-classification model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027) — 37,446,658 parameters, trained on Amazon Polarity, test accuracy 0.913, macro-F1 0.913. It was published on Hugging Face on 26 December 2026: https://huggingface.co/Noor-Khan/noor-sentiment-small-v1.0" };
   }
 
+  // Noor Code Review Tiny v1.0 (published 28 December 2026) had no
+  // branch, like the backend, and the 'noor code' branch below
+  // claimed its name, so asking about it answered with Noor Code
+  // Tiny's facts (a different model). No bare "code review", and
+  // the 1.0 scores are stated as synthetic-data-only, like the
+  // backend.
+  if (matchesAny(q, ['noor code review'])) {
+    return { intent: 'general', ai_text: "Noor Code Review Tiny v1.0 is a small code-review model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027) — 2,598,150 parameters, trained on original synthetic CC0 data, test accuracy 1.0 and macro-F1 1.0 on that synthetic data only (not a production result). It was published on Hugging Face on 28 December 2026: https://huggingface.co/Noor-Khan/noor-code-review-tiny-v1.0" };
+  }
+
   if (matchesAny(q, ['project', 'portfolio', 'emotion', 'email agent', 'auto-responder', 'responder', 'bot', 'chatbot', 'invoice', 'reservation', 'pos', 'traffic sign', 'sign classifier', 'sign classification', 'social media auto-post', 'auto-post generator', 'social media generator'])) {
     return {
       intent: 'projects',
@@ -540,12 +550,12 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   // "What is your latest model?" fell through to the generic
   // reply, like the backend: "your model" (singular, in the Noor
   // Nano branch above) does not match across "latest". As of
-  // 27 December 2026 the most recent publication is Noor Sentiment
-  // Small v1.0 (26 December); update this branch when a newer model
-  // is published. Phrase-scoped to "model" so "What is your latest
+  // 29 December 2026 the most recent publication is Noor Code
+  // Review Tiny v1.0 (28 December); update this branch when a newer
+  // model is published. Phrase-scoped to "model" so "What is your latest
   // project?" still routes to projects above.
   if (matchesAny(q, ['latest model', 'newest model', 'most recent model'])) {
-    return { intent: 'general', ai_text: "Noorullah's most recently published model is Noor Sentiment Small v1.0, a small sentiment-classification model built from scratch as part of his 90-day model program (24 November 2026 – 22 February 2027) — 37,446,658 parameters, trained on Amazon Polarity, test accuracy 0.913, macro-F1 0.913. It was published on Hugging Face on 26 December 2026: https://huggingface.co/Noor-Khan/noor-sentiment-small-v1.0" };
+    return { intent: 'general', ai_text: "Noorullah's most recently published model is Noor Code Review Tiny v1.0, a small code-review model built from scratch as part of his 90-day model program (24 November 2026 – 22 February 2027) — 2,598,150 parameters, trained on original synthetic CC0 data, test accuracy 1.0 and macro-F1 1.0 on that synthetic data only (not a production result). It was published on Hugging Face on 28 December 2026: https://huggingface.co/Noor-Khan/noor-code-review-tiny-v1.0" };
   }
 
   // Questions about his models as a whole, or his Hugging Face
@@ -559,7 +569,7 @@ function getLocalPortfolioReply(query: string): { intent: ChatMessage['type']; a
   if (matchesAny(q, ['your models', 'models have you', 'models did you', 'hugging face profile', 'your hugging face'])) {
     return {
       intent: 'general',
-      ai_text: "Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, Noor Emotion Tiny, Noor News Small and Noor Sentiment Small v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details."
+      ai_text: "Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, Noor Emotion Tiny, Noor News Small, Noor Sentiment Small and Noor Code Review Tiny v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details."
     };
   }
 
