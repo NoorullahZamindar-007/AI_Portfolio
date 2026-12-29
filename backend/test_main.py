@@ -415,11 +415,11 @@ def test_noor_emotion_tiny_routes_to_general_not_projects():
     assert _intent("Tell me about emotion recognition") == "projects"
 
 
-def test_latest_model_question_names_noor_sentiment_small():
+def test_latest_model_question_names_noor_code_review_tiny():
     # "What is your latest model?" fell through to the generic
     # reply: "your model" (singular, in the Noor Nano branch) does
-    # not match across "latest". As of 27 Dec 2026 the most recent
-    # publication is Noor Sentiment Small v1.0 (26 Dec). "Latest
+    # not match across "latest". As of 29 Dec 2026 the most recent
+    # publication is Noor Code Review Tiny v1.0 (28 Dec). "Latest
     # project" must stay on the projects carousel.
     for query in [
         "What is your latest model?",
@@ -428,9 +428,54 @@ def test_latest_model_question_names_noor_sentiment_small():
     ]:
         reply = get_local_response(query)
         assert reply.intent == "general"
-        assert "noor-sentiment-small-v1.0" in reply.ai_text
-        assert "0.913" in reply.ai_text
+        assert "noor-code-review-tiny-v1.0" in reply.ai_text
+        assert "2,598,150" in reply.ai_text
+        # The 1.0 scores are synthetic-data-only; the reply must say
+        # so instead of implying a production result.
+        assert "synthetic data only" in reply.ai_text
     assert _intent("What is your latest project?") == "projects"
+
+
+def test_noor_code_review_tiny_routes_to_its_own_facts_not_code_tiny():
+    # Noor Code Review Tiny v1.0 (published 28 Dec 2026) had no
+    # router branch, and the "noor code" branch claimed its name,
+    # so asking about it answered with Noor Code Tiny's facts (a
+    # different model, 14,469,120 parameters). Bare "code review"
+    # is a general question and must not claim the model.
+    for query in ["What is Noor Code Review Tiny?", "Tell me about Noor Code Review Tiny v1.0"]:
+        reply = get_local_response(query)
+        assert reply.intent == "general"
+        assert "noor-code-review-tiny-v1.0" in reply.ai_text
+        assert "2,598,150" in reply.ai_text
+        assert "14,469,120" not in reply.ai_text
+    reply = get_local_response("Do you do code review?")
+    assert "noor-code-review-tiny" not in reply.ai_text
+    # Noor Code Tiny itself still routes to its own facts.
+    assert "noor-code-tiny-v1.0" in get_local_response("What is Noor Code Tiny?").ai_text
+
+
+def test_knowledge_base_mentions_noor_code_review_tiny():
+    # The LLM path answers from the knowledge base, so Noor Code
+    # Review Tiny's facts (with the synthetic-data caveat) must be
+    # in the rendered system prompt.
+    prompt = backend_main.get_system_prompt()
+    assert "Noor Code Review Tiny" in prompt
+    assert "2,598,150" in prompt
+    assert "synthetic data only" in prompt
+    assert "Published on Hugging Face on 28 December 2026" in prompt
+
+
+def test_groq_api_key_is_stripped_and_blank_means_unconfigured(monkeypatch):
+    # A key pasted into the host's env settings with a trailing
+    # space/newline is truthy, so a client was built and /health
+    # reported llm_configured=true while every Groq call failed
+    # auth and silently fell back to the local router.
+    monkeypatch.setenv("GROQ_API_KEY", "  test-key\n")
+    assert backend_main._groq_api_key() == "test-key"
+    monkeypatch.setenv("GROQ_API_KEY", "   ")
+    assert backend_main._groq_api_key() is None
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert backend_main._groq_api_key() is None
 
 
 def test_noor_news_small_routes_to_general_not_me_or_generic():

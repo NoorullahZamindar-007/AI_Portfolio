@@ -101,7 +101,16 @@ GROQ_MODEL = "openai/gpt-oss-120b"
 
 # Initialize Groq client
 # Make sure GROQ_API_KEY is in your .env file
-groq_api_key = os.getenv("GROQ_API_KEY")
+def _groq_api_key() -> str | None:
+    # A key pasted into the host's env settings with a trailing space
+    # or newline is truthy, so a client was built and /health reported
+    # llm_configured=true, yet every Groq call failed auth and silently
+    # fell back to the local router. Strip it, and treat a
+    # whitespace-only value as no key at all.
+    return (os.getenv("GROQ_API_KEY") or "").strip() or None
+
+
+groq_api_key = _groq_api_key()
 # Bound every LLM call: without a client timeout a stalled Groq request
 # would hang /api/chat forever (the frontend already gives up after 60s).
 client = Groq(api_key=groq_api_key, timeout=30) if groq_api_key else None
@@ -189,7 +198,7 @@ Rules:
   Example `ai_text` for "resume": "I have displayed Noorullah's professional journey above, covering AI training, data science, system management, teaching, freelancing, and technical support. Which experience would you like to know more about?"
 - If the user asks about education, university, college, school, degree, study, or where Noorullah learned, set intent to "general" and answer with his education details from the Knowledge Base.
 - If the user asks about skills, set intent to "skills".
-- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor PSD, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, Noor Emotion Tiny, Noor News Small, Noor Sentiment Small, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-21). Noor PSD is still in progress and has no published results or Hugging Face link — say so rather than inventing them.
+- If the user asks about Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor PSD, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, Noor Emotion Tiny, Noor News Small, Noor Sentiment Small, Noor Code Review Tiny, or his model program, set intent to "general" and answer from the Knowledge Base (Projects, items 9-22). Noor PSD is still in progress and has no published results or Hugging Face link — say so rather than inventing them.
 - If the user wants to contact him, set intent to "contact".
   CRITICAL FOR "contact" INTENT: You MUST set the `ai_text` to EXACTLY: "You can reach Noorullah through the contact info above. Feel free to message him anytime. What's on your mind?"
 - For anything else (like follow-up questions about his journey, philosophy, etc.), set intent to "general".
@@ -279,6 +288,19 @@ def get_local_response(query: str) -> ChatResponse:
     # question, not one about the model.
     if _matches_any(q, ["noor sentiment"]):
         return ChatResponse(intent="general", ai_text="Noor Sentiment Small v1.0 is a small sentiment-classification model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027) — 37,446,658 parameters, trained on Amazon Polarity, test accuracy 0.913, macro-F1 0.913. It was published on Hugging Face on 26 December 2026: https://huggingface.co/Noor-Khan/noor-sentiment-small-v1.0")
+
+    # Noor Code Review Tiny v1.0 (published 28 December 2026) had no
+    # branch, and the "noor code" branch below claimed its name, so
+    # "What is Noor Code Review Tiny?" answered with Noor Code
+    # Tiny's facts (a different model) and "Tell me about Noor Code
+    # Review Tiny" did the same instead of naming this one. Checked
+    # here with the other newest models, before both. No bare "code
+    # review": "Do you do code review?" is a general question, not
+    # one about the model. The 1.0 scores are on synthetic data
+    # only, and the reply says so rather than implying a production
+    # result.
+    if _matches_any(q, ["noor code review"]):
+        return ChatResponse(intent="general", ai_text="Noor Code Review Tiny v1.0 is a small code-review model built from scratch as part of Noorullah's 90-day model program (24 November 2026 – 22 February 2027) — 2,598,150 parameters, trained on original synthetic CC0 data, test accuracy 1.0 and macro-F1 1.0 on that synthetic data only (not a production result). It was published on Hugging Face on 28 December 2026: https://huggingface.co/Noor-Khan/noor-code-review-tiny-v1.0")
 
     if _matches_any(q, ["project", "portfolio", "emotion", "email agent", "auto-responder", "responder", "bot", "chatbot", "invoice", "reservation", "pos", "traffic sign", "sign classifier", "sign classification", "social media auto-post", "auto-post generator", "social media generator"]):
         return ChatResponse(intent="projects", ai_text="I have displayed Noorullah's projects above, including AI automation, machine learning, chatbot, OCR, web application, and POS analytics work.")
@@ -506,12 +528,12 @@ def get_local_response(query: str) -> ChatResponse:
     # "What is your latest model?" fell through to the generic
     # reply: "your model" (singular, in the Noor Nano branch above)
     # does not match across "latest", and no branch named the most
-    # recent publication. As of 27 December 2026 that is Noor
-    # Sentiment Small v1.0 (26 December); update this branch when
+    # recent publication. As of 29 December 2026 that is Noor
+    # Code Review Tiny v1.0 (28 December); update this branch when
     # a newer model is published. Phrase-scoped to "model" so
     # "What is your latest project?" still routes to projects above.
     if _matches_any(q, ["latest model", "newest model", "most recent model"]):
-        return ChatResponse(intent="general", ai_text="Noorullah's most recently published model is Noor Sentiment Small v1.0, a small sentiment-classification model built from scratch as part of his 90-day model program (24 November 2026 – 22 February 2027) — 37,446,658 parameters, trained on Amazon Polarity, test accuracy 0.913, macro-F1 0.913. It was published on Hugging Face on 26 December 2026: https://huggingface.co/Noor-Khan/noor-sentiment-small-v1.0")
+        return ChatResponse(intent="general", ai_text="Noorullah's most recently published model is Noor Code Review Tiny v1.0, a small code-review model built from scratch as part of his 90-day model program (24 November 2026 – 22 February 2027) — 2,598,150 parameters, trained on original synthetic CC0 data, test accuracy 1.0 and macro-F1 1.0 on that synthetic data only (not a production result). It was published on Hugging Face on 28 December 2026: https://huggingface.co/Noor-Khan/noor-code-review-tiny-v1.0")
 
     # Questions about his models as a whole, or his Hugging Face
     # profile, fell through to the generic reply: only individual
@@ -523,7 +545,7 @@ def get_local_response(query: str) -> ChatResponse:
     # the Noor Nano facts. Phrase-scoped only: "What is Hugging
     # Face?" is a general question, not one about his profile.
     if _matches_any(q, ["your models", "models have you", "models did you", "hugging face profile", "your hugging face"]):
-        return ChatResponse(intent="general", ai_text="Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, Noor Emotion Tiny, Noor News Small and Noor Sentiment Small v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details.")
+        return ChatResponse(intent="general", ai_text="Noorullah publishes his from-scratch models on Hugging Face as @Noor-Khan: https://huggingface.co/Noor-Khan — including Noor Nano, Noor Mini, Noor Wiki, Noor Vision, Noor Medium, Noor Math Tiny, Noor Fashion Vision, Noor Digit Vision, Noor Code Tiny, Noor Emotion Tiny, Noor News Small, Noor Sentiment Small and Noor Code Review Tiny v1.0, all part of his 90-day model program (24 November 2026 – 22 February 2027). Ask about any of them by name for the details.")
 
     # "What is your name?" used to fall through to the generic reply
     # even though it is an about-me question. "your name" as a phrase
