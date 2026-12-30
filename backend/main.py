@@ -4,6 +4,7 @@ import json
 import re
 from functools import lru_cache
 from typing import ClassVar, Literal
+from urllib.parse import urlsplit
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
@@ -24,16 +25,38 @@ app = FastAPI(title="AI Portfolio Brain")
 # allow_origins=["*"], so credentials are only enabled for explicit origins.
 
 def _parse_frontend_urls(raw: str) -> list[str]:
-    # Strip trailing slashes: an Origin header never carries one
-    # ("https://example.com", not "https://example.com/"), so a
-    # FRONTEND_URL copied from the browser address bar with its
-    # trailing slash never matched and every preflight failed,
-    # silently dropping the chat to the offline fallback. Dedupe
+    # Reduce each entry to its origin: an Origin header is only
+    # scheme + host + non-default port ("https://example.com"),
+    # never a trailing slash or a path. A FRONTEND_URL copied from
+    # the browser address bar of a site served under a path (e.g.
+    # "https://user.github.io/Portfolio/") therefore never matched
+    # and every preflight failed, silently dropping the chat to the
+    # offline fallback — the trailing-slash case was fixed first,
+    # but the path itself was still kept. A default port
+    # ("https://example.com:443") is likewise omitted from Origin
+    # headers, and hostnames arrive lowercased. Entries that are
+    # not absolute URLs (e.g. "*") are kept as configured. Dedupe
     # after normalising, preserving the configured order.
     urls: list[str] = []
     for url in raw.split(","):
         url = url.strip().rstrip("/")
-        if url and url not in urls:
+        if not url:
+            continue
+        parts = urlsplit(url)
+        if parts.scheme and parts.hostname:
+            try:
+                port = parts.port
+            except ValueError:
+                port = None
+            host = parts.hostname
+            if ":" in host:  # IPv6 literal needs its brackets back
+                host = f"[{host}]"
+            default_port = {"http": 80, "https": 443}.get(parts.scheme.lower())
+            origin = f"{parts.scheme.lower()}://{host}"
+            if port is not None and port != default_port:
+                origin = f"{origin}:{port}"
+            url = origin
+        if url not in urls:
             urls.append(url)
     return urls
 
@@ -234,6 +257,16 @@ def _matches_any(query: str, words) -> bool:
     keep multi-word phrases working ("email agent", "machine learning")
     while rejecting those partial-word hits; a trailing "s" is allowed
     so plurals ("projects", "skills") still match their singular keyword.
+    Phrases need the same treatment on their last word, in both
+    directions: they used to match exactly, so "traffic signs" and
+    "phone numbers" missed their singular phrase keywords, while
+    "REST API" and "AI agent" missed the plural phrase keywords
+    ("rest apis", "ai agents") — all four fell through to the generic
+    reply (or the "me" card on "about"). So a phrase not ending in
+    "s" allows an optional trailing "s", and a phrase ending in "s"
+    makes that final "s" optional — except "noor news", whose final
+    "s" is not a plural: "What is Noor new model?" must not be
+    answered with the Noor News Small facts.
     A hyphen is a word boundary to regex \\b, but not to this matcher:
     "learn" inside "scikit-learn" is part of one token, so it must not
     hit the education branch — otherwise "Do you know scikit-learn?"
@@ -243,10 +276,11 @@ def _matches_any(query: str, words) -> bool:
     patterns = []
     for word in words:
         escaped = re.escape(word)
-        if " " in word:
-            patterns.append(r"(?<![\w-])" + escaped + r"(?![\w-])")
+        if " " in word and word.endswith("s") and word != "noor news":
+            escaped = escaped[:-1] + "s?"
         else:
-            patterns.append(r"(?<![\w-])" + escaped + r"s?(?![\w-])")
+            escaped = escaped + "s?"
+        patterns.append(r"(?<![\w-])" + escaped + r"(?![\w-])")
     return any(re.search(pattern, query) for pattern in patterns)
 
 

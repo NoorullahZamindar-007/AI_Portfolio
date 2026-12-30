@@ -49,6 +49,26 @@ def test_frontend_url_trailing_slashes_are_normalised_for_cors():
     assert parse(" , ,") == []
 
 
+def test_frontend_url_with_a_path_is_reduced_to_its_origin_for_cors():
+    # An Origin header is only scheme + host + non-default port, so
+    # a FRONTEND_URL copied from the address bar of a site served
+    # under a path (e.g. a GitHub Pages project site) never matched
+    # even after trailing slashes were stripped, and every CORS
+    # preflight failed. Default ports are likewise omitted from
+    # Origin headers, and hostnames arrive lowercased; a non-default
+    # port and a bare "*" are kept as configured.
+    parse = backend_main._parse_frontend_urls
+    assert parse("https://user.github.io/Portfolio/") == [
+        "https://user.github.io"
+    ]
+    assert parse("https://EXAMPLE.com:443/app?x=1") == ["https://example.com"]
+    assert parse("http://localhost:5173/chat") == ["http://localhost:5173"]
+    assert parse("https://example.com, https://example.com/app") == [
+        "https://example.com"
+    ]
+    assert parse("*") == ["*"]
+
+
 def _intent(query: str) -> str:
     return get_local_response(query).intent
 
@@ -125,6 +145,30 @@ def test_hyphenated_tool_does_not_hit_education_branch():
     reply = get_local_response("Where did you learn data science?")
     assert reply.intent == "general"
     assert "Rana University" in reply.ai_text
+
+
+def test_phrase_keywords_match_singular_and_plural_forms():
+    # Single-word keywords allowed a trailing "s", but phrases
+    # matched exactly: "traffic signs" and "phone numbers" missed
+    # their singular phrase keywords, while "REST API" and "AI
+    # agent" missed the plural phrase keywords ("rest apis", "ai
+    # agents") — all fell through to the generic reply or the "me"
+    # card. Both directions must route like the exact form.
+    assert _intent("Tell me about traffic signs") == "projects"
+    assert _intent("What are sign classifiers?") == "projects"
+    assert _intent("What are your phone numbers?") == "contact"
+    assert _intent("Do you know REST API?") == "skills"
+    assert _intent("Do you know REST APIs?") == "skills"
+    assert _intent("What is an AI agent?") == "skills"
+    assert _intent("What is your service?") == "contact"
+    # "noor news" is the exception: its final "s" is not a plural,
+    # so "Noor new model" must not claim the Noor News Small facts,
+    # while the model name itself still answers.
+    reply = get_local_response("What is Noor new model?")
+    assert "noor-news-small" not in reply.ai_text
+    assert "noor-news-small-v1.0" in get_local_response(
+        "What is Noor News Small?"
+    ).ai_text
 
 
 def test_bottom_does_not_route_to_projects():
