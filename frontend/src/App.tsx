@@ -204,7 +204,14 @@ function intentTitle(intent: string): string {
 // so it hit projects. Word boundaries keep multi-word phrases working
 // ("email agent", "machine learning") while rejecting those partial-word
 // hits; a trailing "s" is allowed so plurals ("projects", "skills")
-// still match their singular keyword. A hyphen is a word boundary to
+// still match their singular keyword. Phrases get the same treatment
+// on their last word, in both directions: they used to match exactly,
+// so "traffic signs" and "phone numbers" missed their singular
+// phrase keywords, while "REST API" and "AI agent" missed the plural
+// phrase keywords ("rest apis", "ai agents"). A phrase ending in "s"
+// therefore makes that final "s" optional — except "noor news", whose
+// final "s" is not a plural ("Noor new model" must not claim it).
+// A hyphen is a word boundary to
 // regex \b, but not to this matcher: "learn" inside "scikit-learn" is
 // part of one token, so it must not hit the education branch —
 // otherwise "Do you know scikit-learn?" answered with his degrees
@@ -216,9 +223,11 @@ function escapeRegExp(word: string): string {
 function matchesAny(query: string, words: string[]): boolean {
   return words.some((word) => {
     const escaped = escapeRegExp(word);
-    const pattern = word.includes(" ")
-      ? `(?<![\\w-])${escaped}(?![\\w-])`
-      : `(?<![\\w-])${escaped}s?(?![\\w-])`;
+    const pluralised =
+      word.includes(" ") && word.endsWith("s") && word !== "noor news"
+        ? `${escaped.slice(0, -1)}s?`
+        : `${escaped}s?`;
+    const pattern = `(?<![\\w-])${pluralised}(?![\\w-])`;
     return new RegExp(pattern).test(query);
   });
 }
