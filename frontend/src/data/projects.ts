@@ -315,5 +315,21 @@ export const projectsData: Project[] = [
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []
+  },
+  // Noor Code Review Small v1.0 (published 29 December 2026) is
+  // the newest model; without a card the carousel still stopped
+  // at Tiny. Same Portfolio-site SVG thumbnail pattern as above.
+  {
+    id: "22",
+    category: "Code Model",
+    title: "Noor Code Review Small v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-code-review-small.svg",
+    description: "A small code-review model built from scratch (17,088,774 parameters) as part of his 90-day model program — published on Hugging Face on 29 December 2026, with test accuracy 0.5679 and macro-F1 0.4649.",
+    technologies: ["Code Review", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-code-review-small-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
   }
 ];
