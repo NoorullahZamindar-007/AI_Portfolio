@@ -137,6 +137,10 @@ This is the official grounding database for Noorullah Zamindar. It contains veri
 * **Description**: A small code-review model built from scratch as part of his 90-day AI model development program (24 November 2026 – 22 February 2027) — 2,598,150 parameters, trained on original synthetic CC0 data, test accuracy 1.0 and macro-F1 1.0 on that synthetic data only (not a production result). Published on Hugging Face on 28 December 2026: https://huggingface.co/Noor-Khan/noor-code-review-tiny-v1.0
 * **Tech Stack**: Code review, synthetic CC0 data, from-scratch model development, Hugging Face
 
+### 23. Noor Code Review Small v1.0 — from-scratch code-review model (published)
+* **Description**: A small code-review model built from scratch as part of his 90-day AI model development program (24 November 2026 – 22 February 2027) — 17,088,774 parameters, test accuracy 0.5679, macro-F1 0.4649. Published on Hugging Face on 29 December 2026: https://huggingface.co/Noor-Khan/noor-code-review-small-v1.0
+* **Tech Stack**: Code review, from-scratch model development, Hugging Face
+
 ---
 
 ## 4. Professional Experience
@@ -217,7 +221,7 @@ This is the official grounding database for Noorullah Zamindar. It contains veri
 Noorullah is an AI Engineer and Data Scientist focused on practical AI systems, machine learning models, automation workflows, dashboards, NLP tools, and Python-based applications. His experience includes AI/ML training, teaching, system management, data analytics, freelance client work, and intelligent automation.
 
 ### Q2: What kind of AI projects does Noorullah build?
-He builds AI automation tools, predictive models, chatbot systems, OCR/document extraction systems, dashboards, AI agents, web-based AI applications, data-driven business tools, image classifiers such as the traffic-sign CNN (see Projects, item 8), and from-scratch models such as Noor Nano v1.0 (see Projects, item 9), Noor Mini v1.0 (see Projects, item 10), Noor Wiki v1.0 (see Projects, item 11), Noor Vision v1.0 (see Projects, item 12), Noor Medium v1.0 (see Projects, item 13), Noor PSD v1.0, which is still in progress (see Projects, item 14), Noor Math Tiny v1.0 (see Projects, item 15), Noor Fashion Vision v1.0 (see Projects, item 16), Noor Digit Vision v1.0 (see Projects, item 17), Noor Code Tiny v1.0 (see Projects, item 18), Noor Emotion Tiny v1.0 (see Projects, item 19), Noor News Small v1.0 (see Projects, item 20), Noor Sentiment Small v1.0 (see Projects, item 21), and Noor Code Review Tiny v1.0 (see Projects, item 22).
+He builds AI automation tools, predictive models, chatbot systems, OCR/document extraction systems, dashboards, AI agents, web-based AI applications, data-driven business tools, image classifiers such as the traffic-sign CNN (see Projects, item 8), and from-scratch models such as Noor Nano v1.0 (see Projects, item 9), Noor Mini v1.0 (see Projects, item 10), Noor Wiki v1.0 (see Projects, item 11), Noor Vision v1.0 (see Projects, item 12), Noor Medium v1.0 (see Projects, item 13), Noor PSD v1.0, which is still in progress (see Projects, item 14), Noor Math Tiny v1.0 (see Projects, item 15), Noor Fashion Vision v1.0 (see Projects, item 16), Noor Digit Vision v1.0 (see Projects, item 17), Noor Code Tiny v1.0 (see Projects, item 18), Noor Emotion Tiny v1.0 (see Projects, item 19), Noor News Small v1.0 (see Projects, item 20), Noor Sentiment Small v1.0 (see Projects, item 21), and Noor Code Review Tiny v1.0 (see Projects, item 22), and Noor Code Review Small v1.0 (see Projects, item 23).
 
 ### Q3: What tools does Noorullah use most often?
 His core tools include Python, Pandas, NumPy, Scikit-learn, TensorFlow, Keras, PyTorch, YOLO, Flask, Django, SQL databases, Power BI, Tableau, GitHub, Google Colab, Zapier, Make, and n8n.
