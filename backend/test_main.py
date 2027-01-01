@@ -459,11 +459,11 @@ def test_noor_emotion_tiny_routes_to_general_not_projects():
     assert _intent("Tell me about emotion recognition") == "projects"
 
 
-def test_latest_model_question_names_noor_code_review_small():
+def test_latest_model_question_names_noor_code_review_medium():
     # "What is your latest model?" fell through to the generic
     # reply: "your model" (singular, in the Noor Nano branch) does
-    # not match across "latest". As of 31 Dec 2026 the most recent
-    # publication is Noor Code Review Small v1.0 (29 Dec). "Latest
+    # not match across "latest". As of 1 Jan 2027 the most recent
+    # publication is Noor Code Review Medium v1.0 (31 Dec). "Latest
     # project" must stay on the projects carousel.
     for query in [
         "What is your latest model?",
@@ -472,9 +472,9 @@ def test_latest_model_question_names_noor_code_review_small():
     ]:
         reply = get_local_response(query)
         assert reply.intent == "general"
-        assert "noor-code-review-small-v1.0" in reply.ai_text
-        assert "17,088,774" in reply.ai_text
-        assert "0.5679" in reply.ai_text
+        assert "noor-code-review-medium-v1.0" in reply.ai_text
+        assert "38,067,204" in reply.ai_text
+        assert "0.6554" in reply.ai_text
     assert _intent("What is your latest project?") == "projects"
 
 
@@ -1285,3 +1285,22 @@ def test_noor_code_review_small_routes_to_its_own_facts_not_tiny():
     prompt = backend_main.get_system_prompt()
     assert "Noor Code Review Small" in prompt
     assert "17,088,774" in prompt
+
+
+def test_noor_code_review_medium_routes_to_its_own_facts_not_tiny_or_small():
+    # Medium (31 Dec 2026) is newer than Small and Tiny, but the
+    # generic "noor code review" branch answered Medium questions
+    # with Tiny's synthetic-data facts. 0.6554 is the calibrated
+    # test macro-F1; the reply must not carry Small's or Tiny's
+    # parameter counts.
+    for query in ["What is Noor Code Review Medium?", "Tell me about Noor Code Review Medium v1.0"]:
+        reply = get_local_response(query)
+        assert reply.intent == "general"
+        assert "noor-code-review-medium-v1.0" in reply.ai_text
+        assert "38,067,204" in reply.ai_text
+        assert "0.6554" in reply.ai_text
+        assert "17,088,774" not in reply.ai_text
+        assert "2,598,150" not in reply.ai_text
+    prompt = backend_main.get_system_prompt()
+    assert "Noor Code Review Medium" in prompt
+    assert "38,067,204" in prompt
