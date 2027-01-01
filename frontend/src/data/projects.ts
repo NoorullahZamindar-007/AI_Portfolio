@@ -331,5 +331,23 @@ export const projectsData: Project[] = [
       { label: "Portfolio", url: portfolioUrl }
     ],
     screenshots: []
+  },
+  // Noor Code Review Medium v1.0 (published 31 December 2026) is
+  // the newest model; without a card the carousel still stopped
+  // at Small. Same Portfolio-site SVG thumbnail pattern as above;
+  // until an SVG exists there, ProjectImage shows its initials
+  // placeholder instead of a broken image.
+  {
+    id: "23",
+    category: "Code Model",
+    title: "Noor Code Review Medium v1.0",
+    thumbnail: "https://noorullahzamindar-007.github.io/Portfolio/images/projects/noor-code-review-medium.svg",
+    description: "A code-review model built from scratch (38,067,204 parameters) as part of his 90-day model program — published on Hugging Face on 31 December 2026, classifying code into 4 classes (clean, defect, security, readability) with calibrated test macro-F1 0.6554 on silver (weak) labels.",
+    technologies: ["Code Review", "From Scratch", "Hugging Face"],
+    links: [
+      { label: "Hugging Face Model", url: "https://huggingface.co/Noor-Khan/noor-code-review-medium-v1.0" },
+      { label: "Portfolio", url: portfolioUrl }
+    ],
+    screenshots: []
   }
 ];
