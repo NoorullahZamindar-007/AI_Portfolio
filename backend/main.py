@@ -47,7 +47,15 @@ def _parse_frontend_urls(raw: str) -> list[str]:
             try:
                 port = parts.port
             except ValueError:
-                port = None
+                # An invalid port ("https://example.com:99999" or
+                # ":abc") used to fall back to port=None, silently
+                # widening the entry to the bare origin
+                # "https://example.com" — a credentialed CORS origin
+                # the operator never configured. Drop the malformed
+                # entry instead; port 0 is likewise never an Origin.
+                continue
+            if port == 0:
+                continue
             host = parts.hostname
             if ":" in host:  # IPv6 literal needs its brackets back
                 host = f"[{host}]"
