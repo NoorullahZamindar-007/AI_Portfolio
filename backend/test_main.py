@@ -69,6 +69,21 @@ def test_frontend_url_with_a_path_is_reduced_to_its_origin_for_cors():
     assert parse("*") == ["*"]
 
 
+def test_frontend_url_with_an_invalid_port_is_dropped_not_widened():
+    # An invalid port used to fall back to no port, silently widening
+    # "https://example.com:99999" to the bare origin
+    # "https://example.com" — a credentialed CORS origin the operator
+    # never configured. Malformed entries are dropped, valid ones in
+    # the same list still apply, and port 0 is never an Origin.
+    parse = backend_main._parse_frontend_urls
+    assert parse("https://example.com:99999") == []
+    assert parse("https://example.com:abc") == []
+    assert parse("https://example.com:0") == []
+    assert parse("https://example.com:99999, http://localhost:5173") == [
+        "http://localhost:5173"
+    ]
+
+
 def _intent(query: str) -> str:
     return get_local_response(query).intent
 
